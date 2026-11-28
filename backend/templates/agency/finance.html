@@ -1,0 +1,12 @@
+{% extends "layouts/agency.html" %}
+{% block title %}Finance{% endblock %}
+{% block content %}
+<h1 style="color:var(--graphite);">Finance</h1>
+<div class="stat-grid">
+  <div class="stat-card"><div class="label">Encaissé</div><div class="value">{{ summary.collected }}</div></div>
+  <div class="stat-card"><div class="label">En attente</div><div class="value">{{ summary.pending }}</div></div>
+  <div class="stat-card"><div class="label">Remboursé</div><div class="value">{{ summary.refunded }}</div></div>
+  <div class="stat-card"><div class="label">Dépenses</div><div class="value">{{ summary.expenses }}</div></div>
+  <div class="stat-card"><div class="label">Net</div><div class="value">{{ summary.net }}</div></div>
+</div>
+{% endblock %}

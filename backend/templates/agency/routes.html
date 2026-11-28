@@ -1,0 +1,7 @@
+{% extends "layouts/agency.html" %}
+{% block title %}Trajets{% endblock %}
+{% block content %}
+<h1 style="color:var(--graphite);">Trajets</h1>
+<div class="table-wrap"><table><thead><tr><th>Départ</th><th>Arrivée</th><th>Durée</th><th>Actif</th></tr></thead>
+<tbody>{% for r in routes %}<tr><td>{{ r.origin }}</td><td>{{ r.destination }}</td><td>{{ r.estimated_duration_minutes|default:"—" }} min</td><td>{{ r.is_active }}</td></tr>{% empty %}<tr><td colspan="4">Aucun trajet</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

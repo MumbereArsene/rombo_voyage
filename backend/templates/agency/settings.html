@@ -1,0 +1,10 @@
+{% extends "layouts/agency.html" %}
+{% block title %}Paramètres agence{% endblock %}
+{% block content %}
+<h1 style="color:var(--graphite);">Paramètres</h1>
+<article class="card-trip">
+  <p><strong>{{ request.agency.name }}</strong></p>
+  <p class="muted">{{ request.agency.email }} · {{ request.agency.phone }}</p>
+  <p class="muted">Statut : {{ request.agency.get_validation_status_display }}</p>
+</article>
+{% endblock %}

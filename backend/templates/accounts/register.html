@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Inscription — Rombo Voyage{% endblock %}
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'css/coa.css' %}">
+  <link rel="stylesheet" href="{% static 'css/auth-modal.css' %}">
+  <meta name="theme-color" content="#0039B2">
+{% endblock %}
+{% block body %}
+<div class="auth-page">
+  <div class="auth-page__backdrop" aria-hidden="true">
+    <iframe src="{{ backdrop_src|default:'/?auth_backdrop=1' }}" title="Page en arrière-plan" tabindex="-1" loading="eager"></iframe>
+  </div>
+  <div class="auth-page__veil"></div>
+
+  <div class="auth-page__dialog auth-page__dialog--wide" role="dialog" aria-modal="true" aria-labelledby="auth-register-title">
+    <a class="auth-page__close" href="{% url 'public:home' %}" aria-label="Fermer">×</a>
+    <div class="auth-page__brand">Romb<span class="coa-logo__o">O</span> Voyage</div>
+    <p class="eyebrow">Client / Voyageur</p>
+    <h1 id="auth-register-title">Créer un compte</h1>
+    <p class="lede">Inscription réservée aux voyageurs. Les agences et leur personnel sont créés par l’administration ou l’agence.</p>
+
+    <form method="post" action="{% url 'accounts:register' %}">
+      {% csrf_token %}
+      {% for field in form %}
+        <div class="form-group">
+          <label class="label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% if field.errors %}<p class="muted" style="color:var(--danger);font-size:.85rem;">{{ field.errors|striptags }}</p>{% endif %}
+        </div>
+      {% endfor %}
+      <button class="btn btn-primary btn-block" type="submit">S’inscrire</button>
+    </form>
+
+    <p class="muted" style="margin-top:1.1rem;text-align:center;">
+      Déjà inscrit ? <a href="{% url 'accounts:login' %}">Se connecter</a>
+    </p>
+  </div>
+</div>
+{% endblock %}

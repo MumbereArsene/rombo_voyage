@@ -1,0 +1,79 @@
+{% extends "layouts/public.html" %}
+{% block title %}Paiement — Rombo Voyage{% endblock %}
+{% block content %}
+<div class="container checkout-layout">
+  <div>
+    <ol class="booking-steps" aria-label="Étapes de réservation">
+      <li class="is-done">1. Voyage</li>
+      <li class="is-done">2. Sièges</li>
+      <li class="is-done">3. Passagers</li>
+      <li class="is-done">4. Récapitulatif</li>
+      <li class="is-current">5. Paiement</li>
+      <li>6. Confirmation</li>
+      <li>7. Billet QR</li>
+    </ol>
+
+    <div class="section-head">
+      <p class="eyebrow">Paiement sécurisé</p>
+      <h1 class="page-title">Choisir un moyen de paiement</h1>
+      <p class="lede">La réservation n’est confirmée qu’après vérification effective du paiement.</p>
+    </div>
+
+    <form method="post" action="{% url 'payments:start' booking.pk %}" class="panel">
+      {% csrf_token %}
+      <div class="pay-methods">
+        <label class="pay-method">
+          <input type="radio" name="method" value="mpesa" checked>
+          <div>
+            <strong>M-Pesa</strong>
+            <span>Paiement mobile · confirmation après callback prestataire</span>
+          </div>
+        </label>
+        <label class="pay-method">
+          <input type="radio" name="method" value="airtel_money">
+          <div>
+            <strong>Airtel Money</strong>
+            <span>Adapté aux voyageurs Airtel en RDC</span>
+          </div>
+        </label>
+        <label class="pay-method">
+          <input type="radio" name="method" value="orange_money">
+          <div>
+            <strong>Orange Money</strong>
+            <span>Paiement mobile Orange</span>
+          </div>
+        </label>
+        <label class="pay-method">
+          <input type="radio" name="method" value="mobile_money">
+          <div>
+            <strong>Autre Mobile Money</strong>
+            <span>Prestataire intégré générique</span>
+          </div>
+        </label>
+        <label class="pay-method">
+          <input type="radio" name="method" value="cash">
+          <div>
+            <strong>Payer au guichet</strong>
+            <span>Si l’agence autorise le règlement en agence · inventaire de sièges partagé</span>
+          </div>
+        </label>
+      </div>
+      <button class="btn btn-accent btn-lg btn-block" type="submit" style="margin-top:1.25rem;">Valider le paiement</button>
+    </form>
+  </div>
+
+  <aside>
+    <div class="booking-panel">
+      <p class="eyebrow">Récapitulatif</p>
+      <h2 style="margin:0;font-family:var(--font-display);font-size:1.35rem;color:var(--graphite);">{{ booking.reference }}</h2>
+      <p class="muted">{{ booking.trip }}</p>
+      <ul class="detail-list compact">
+        <li><strong>Passager</strong><span>{{ booking.passenger_name }}</span></li>
+        <li><strong>Statut</strong><span>{{ booking.get_status_display }}</span></li>
+        <li><strong>Sièges</strong><span>{% for s in booking.booking_seats.all %}{{ s.seat.number }}{% if not forloop.last %}, {% endif %}{% empty %}—{% endfor %}</span></li>
+      </ul>
+      <div class="price">{{ booking.total_price }} <small>CDF à régler</small></div>
+    </div>
+  </aside>
+</div>
+{% endblock %}

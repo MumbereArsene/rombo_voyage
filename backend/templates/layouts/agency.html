@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="pro-layout">
+  <aside class="sidebar" x-data="{ open: {gen:true, exp:true, com:true, ops:true, fin:true, part:false, rep:true, cfg:true} }">
+    <a class="brand" href="{% url 'agency:dashboard' %}">Rombo <span>Agence</span></a>
+    {% if request.agency %}<p class="agency-label">{{ request.agency.name }}</p>{% endif %}
+    <nav>
+      <button type="button" class="sidebar-group" @click="open.gen=!open.gen">Général</button>
+      <div x-show="open.gen" style="display:flex;flex-direction:column;gap:.25rem;">
+        <a href="{% url 'agency:dashboard' %}">Tableau de bord</a>
+      </div>
+
+      <button type="button" class="sidebar-group" @click="open.exp=!open.exp">Exploitation</button>
+      <div x-show="open.exp" style="display:flex;flex-direction:column;gap:.25rem;">
+        <a href="{% url 'agency:destinations' %}">Destinations</a>
+        <a href="{% url 'agency:routes' %}">Trajets</a>
+        <a href="{% url 'agency:trips' %}">Voyages</a>
+        <a href="{% url 'agency:trips_calendar' %}">Calendrier</a>
+        <a href="{% url 'agency:fleet' %}">Flotte</a>
+        <a href="{% url 'agency:drivers' %}">Chauffeurs</a>
+      </div>
+
+      <button type="button" class="sidebar-group" @click="open.com=!open.com">Commercial</button>
+      <div x-show="open.com" style="display:flex;flex-direction:column;gap:.25rem;">
+        <a href="{% url 'agency:counter' %}">Vente au guichet</a>
+        <a href="{% url 'agency:bookings' %}">Réservations</a>
+        <a href="{% url 'agency:sales_history' %}">Historique des ventes</a>
+      </div>
+
+      <button type="button" class="sidebar-group" @click="open.ops=!open.ops">Opérations</button>
+      <div x-show="open.ops" style="display:flex;flex-direction:column;gap:.25rem;">
+        <a href="{% url 'agency:boarding' %}">Embarquement</a>
+        <a href="{% url 'agency:devices' %}">Appareils de contrôle</a>
+      </div>
+
+      <button type="button" class="sidebar-group" @click="open.fin=!open.fin">Finances</button>
+      <div x-show="open.fin" style="display:flex;flex-direction:column;gap:.25rem;">
+        <a href="{% url 'agency:finance' %}">Finances</a>
+        <a href="{% url 'agency:cash' %}">Caisse</a>
+        <a href="{% url 'agency:cash_history' %}">Clôtures</a>
+      </div>
+
+      <button type="button" class="sidebar-group" @click="open.part=!open.part">Partenariats</button>
+      <div x-show="open.part" style="display:flex;flex-direction:column;gap:.25rem;">
+        <a href="{% url 'agency:partnerships' %}">Agences partenaires</a>
+      </div>
+
+      <button type="button" class="sidebar-group" @click="open.rep=!open.rep">Réputation</button>
+      <div x-show="open.rep" style="display:flex;flex-direction:column;gap:.25rem;">
+        <a href="{% url 'agency:reviews' %}">Avis voyageurs</a>
+      </div>
+
+      <button type="button" class="sidebar-group" @click="open.cfg=!open.cfg">Configuration</button>
+      <div x-show="open.cfg" style="display:flex;flex-direction:column;gap:.25rem;">
+        <a href="{% url 'agency:staff' %}">Personnel</a>
+        <a href="{% url 'agency:settings' %}">Paramètres</a>
+      </div>
+
+      <a href="{% url 'accounts:logout' %}">Déconnexion</a>
+    </nav>
+  </aside>
+  <div class="pro-main">
+    {% if messages %}<ul class="messages">{% for message in messages %}<li class="{{ message.tags }}">{{ message }}</li>{% endfor %}</ul>{% endif %}
+    {% block content %}{% endblock %}
+  </div>
+</div>
+<style>
+.sidebar-group{
+  width:100%; text-align:left; background:transparent; border:0; color:#9CA3AF;
+  font:inherit; font-size:.72rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+  padding:.85rem .75rem .35rem; cursor:pointer;
+}
+</style>
+{% endblock %}

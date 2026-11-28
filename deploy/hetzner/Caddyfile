@@ -1,0 +1,5 @@
+# Remplacer rombo.example.com par ton domaine Hetzner
+rombo.example.com {
+	encode gzip
+	reverse_proxy web:8000
+}

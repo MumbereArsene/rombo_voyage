@@ -1,0 +1,7 @@
+{% extends "layouts/traveler.html" %}
+{% block title %}Notifications{% endblock %}
+{% block content %}
+<div class="container"><h1 class="page-title">Notifications</h1>
+{% for n in notifications %}<article class="panel" style="margin-bottom:.75rem;"><strong>{{ n.title }}</strong><p>{{ n.body }}</p></article>
+{% empty %}<div class="empty-state"><strong>Aucune notification</strong></div>{% endfor %}</div>
+{% endblock %}

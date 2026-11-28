@@ -1,0 +1,48 @@
+{% extends "layouts/agency.html" %}
+{% block title %}Vente au guichet{% endblock %}
+{% block content %}
+<p class="eyebrow">Commercial</p>
+<h1 class="page-title">Vente au guichet</h1>
+<p class="lede" style="margin-bottom:1.25rem;">Même inventaire de sièges que la vente en ligne.</p>
+
+<form method="get" class="panel" style="margin-bottom:1rem;">
+  <div class="form-group">
+    <label class="label">Voyage</label>
+    <select class="input" name="trip" onchange="this.form.submit()">
+      <option value="">Sélectionner un voyage</option>
+      {% for t in trips %}
+        <option value="{{ t.pk }}" {% if selected_trip and selected_trip.pk == t.pk %}selected{% endif %}>
+          {{ t.route }} — {{ t.departure_date }} {{ t.departure_time }} ({{ t.available_seats }} places)
+        </option>
+      {% endfor %}
+    </select>
+  </div>
+</form>
+
+{% if selected_trip %}
+<form method="post" data-seat-form class="panel">
+  {% csrf_token %}
+  <input type="hidden" name="trip_id" value="{{ selected_trip.pk }}">
+  <input type="hidden" name="seats" value="">
+  <h2 class="page-title" style="font-size:1.2rem;">Sièges disponibles</h2>
+  <div class="seat-grid" style="margin:1rem 0;">
+    {% for seat in seats %}
+      <div class="seat {{ seat.status }}" data-seat="{{ seat.number }}">{{ seat.number }}</div>
+    {% endfor %}
+  </div>
+  <div class="form-row form-row-2">
+    <div class="form-group"><label class="label">Nom voyageur</label><input class="input" name="passenger_name" required></div>
+    <div class="form-group"><label class="label">Téléphone</label><input class="input" name="passenger_phone"></div>
+  </div>
+  <div class="form-group">
+    <label class="label">Paiement</label>
+    <select class="input" name="payment_method">
+      {% for value,label in payment_methods %}
+        <option value="{{ value }}">{{ label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <button class="btn btn-primary" type="submit">Confirmer la vente et émettre le billet</button>
+</form>
+{% endif %}
+{% endblock %}

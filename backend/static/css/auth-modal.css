@@ -1,0 +1,249 @@
+/* Connexion / inscription — overlay + flou de l’arrière-plan */
+.auth-page {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.auth-page__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+  background: #f5f7fb;
+}
+
+.auth-page__backdrop iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 100vh;
+  border: 0;
+  pointer-events: none;
+  transform: scale(1.02);
+  filter: blur(7px);
+  transform-origin: center top;
+}
+
+.auth-page__veil {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  /* Voile très léger : la page derrière doit rester lisible en flou */
+  background: rgba(15, 30, 70, 0.18);
+}
+
+.auth-page__dialog {
+  position: relative;
+  z-index: 3;
+  width: min(420px, calc(100% - 2rem));
+  margin: 8vh auto 2rem;
+  background: #fff;
+  border-radius: 1.25rem;
+  padding: 1.6rem 1.4rem 1.45rem;
+  box-shadow: 0 28px 80px rgba(0, 20, 70, 0.35);
+  animation: authPop 0.22s ease-out;
+}
+
+.auth-page__dialog--wide {
+  width: min(480px, calc(100% - 2rem));
+  max-height: calc(100vh - 3rem);
+  overflow-y: auto;
+}
+
+@keyframes authPop {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+.auth-page__close {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.85rem;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: #5b677a;
+  text-decoration: none !important;
+  background: #f5f7fb;
+}
+
+.auth-page__close:hover {
+  background: #e8eef8;
+  color: #002066;
+}
+
+.auth-page__brand {
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: #002066;
+  margin-bottom: 0.85rem;
+  letter-spacing: -0.02em;
+}
+
+.auth-page__brand .coa-logo__o {
+  display: inline-grid;
+  place-items: center;
+  width: 1.2em;
+  height: 1.05em;
+  margin-inline: 0.05em;
+  background: #ff4600;
+  color: #fff;
+  border-radius: 0.28em;
+  font-size: 0.9em;
+}
+
+.auth-page__dialog h1 {
+  margin: 0 0 0.35rem;
+  font-size: 1.65rem;
+  color: #002066;
+  font-weight: 800;
+}
+
+.auth-page__dialog .eyebrow {
+  color: #ff4600;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin: 0 0 0.35rem;
+}
+
+.auth-page__dialog .lede {
+  margin: 0 0 1.2rem;
+  color: #5b677a;
+  font-size: 0.95rem;
+}
+
+.auth-page__dialog .form-group { margin-bottom: 0.9rem; }
+.auth-page__dialog .label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #374151;
+  margin-bottom: 0.35rem;
+}
+.auth-page__dialog .input {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid #dce3ef;
+  border-radius: 0.75rem;
+  padding: 0.55rem 0.85rem;
+  font: inherit;
+}
+.auth-page__dialog .input:focus {
+  outline: none;
+  border-color: #0039b2;
+  box-shadow: 0 0 0 3px rgba(0, 57, 178, 0.15);
+}
+.auth-page__dialog .btn-primary {
+  background: #0039b2;
+  border: 0;
+  color: #fff;
+  min-height: 46px;
+  border-radius: 999px;
+  font-weight: 700;
+  width: 100%;
+  cursor: pointer;
+  margin-top: 0.35rem;
+}
+.auth-page__dialog .btn-primary:hover { background: #002066; }
+
+body:has(.auth-page) {
+  overflow: hidden;
+}
+
+/* Home chargée en fond : masquer chrome mobile inutile */
+body.auth-backdrop-mode .bottom-nav,
+body.auth-backdrop-mode .coa-footer {
+  display: none !important;
+}
+
+/* —— Modale inline : floute la vraie page courante —— */
+.coa-shell__content.is-blurred {
+  filter: blur(5px);
+  transform: scale(1.005);
+  pointer-events: none;
+  user-select: none;
+}
+.coa-shell--auth-blur {
+  overflow: hidden;
+  max-height: 100vh;
+}
+
+.auth-inline {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+.auth-inline__veil {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 30, 70, 0.2);
+}
+.auth-inline__dialog {
+  position: relative;
+  z-index: 1;
+  width: min(420px, 100%);
+  background: #fff;
+  border-radius: 1.25rem;
+  padding: 1.6rem 1.4rem 1.45rem;
+  box-shadow: 0 28px 80px rgba(0, 20, 70, 0.35);
+  animation: authPop 0.22s ease-out;
+}
+.auth-inline__title {
+  margin: 0 0 0.35rem;
+  font-size: 1.65rem;
+  color: #002066;
+  font-weight: 800;
+}
+.auth-inline .eyebrow {
+  color: #ff4600;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin: 0 0 0.35rem;
+}
+.auth-inline .lede {
+  margin: 0 0 1.2rem;
+  color: #5b677a;
+  font-size: 0.95rem;
+}
+.auth-inline .form-group { margin-bottom: 0.9rem; }
+.auth-inline .label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #374151;
+  margin-bottom: 0.35rem;
+}
+.auth-inline .input {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid #dce3ef;
+  border-radius: 0.75rem;
+  padding: 0.55rem 0.85rem;
+  font: inherit;
+}
+.auth-inline .btn-primary {
+  background: #0039b2;
+  border: 0;
+  color: #fff;
+  min-height: 46px;
+  border-radius: 999px;
+  font-weight: 700;
+  width: 100%;
+  cursor: pointer;
+  margin-top: 0.35rem;
+}
+.auth-inline .btn-primary:hover { background: #002066; }
+
+[x-cloak] { display: none !important; }

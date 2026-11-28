@@ -1,0 +1,13 @@
+{% extends "layouts/agency.html" %}
+{% block title %}Agence — Tableau de bord{% endblock %}
+{% block content %}
+<p class="eyebrow">Pilotage</p>
+<h1 class="page-title">Tableau de bord</h1>
+<p class="lede" style="margin-bottom:1.25rem;">{{ request.agency.name }} — activité du jour et indicateurs clés.</p>
+<div class="stat-grid">
+  <div class="stat-card"><div class="label">Voyages</div><div class="value">{{ trip_count }}</div></div>
+  <div class="stat-card"><div class="label">Réservations</div><div class="value">{{ booking_count }}</div></div>
+  <div class="stat-card"><div class="label">Recettes</div><div class="value">{{ summary.collected }}</div></div>
+  <div class="stat-card"><div class="label">Net</div><div class="value">{{ summary.net }}</div></div>
+</div>
+{% endblock %}

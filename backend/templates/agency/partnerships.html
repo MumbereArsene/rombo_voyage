@@ -1,0 +1,32 @@
+{% extends "layouts/agency.html" %}
+{% block title %}Partenariats — {{ request.agency.name }}{% endblock %}
+{% block content %}
+<div class="section-head">
+  <p class="eyebrow">Partenariats</p>
+  <h1 class="page-title">Agences partenaires</h1>
+  <p class="lede">Accords commerciaux entre opérateurs (partage de revenus, correspondances futures).</p>
+</div>
+<div class="panel">
+  {% if partnerships %}
+    <table class="data-table">
+      <thead>
+        <tr><th>Partenaire</th><th>Statut</th><th>Part revenus</th></tr>
+      </thead>
+      <tbody>
+        {% for p in partnerships %}
+          <tr>
+            <td>{% if p.agency_id == request.agency.id %}{{ p.partner_agency.name }}{% else %}{{ p.agency.name }}{% endif %}</td>
+            <td>{{ p.get_status_display }}</td>
+            <td>{{ p.revenue_share_percent }} %</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <div class="empty-state">
+      <strong>Aucun partenariat actif</strong>
+      Les accords inter-agences apparaîtront ici lorsqu’ils seront configurés.
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

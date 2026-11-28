@@ -1,0 +1,93 @@
+{% extends "layouts/public.html" %}
+{% block title %}{{ trip.route.origin.name }} → {{ trip.route.destination.name }} — Rombo{% endblock %}
+{% block content %}
+<div class="container">
+  <ol class="booking-steps" aria-label="Étapes de réservation">
+    <li class="is-done">1. Voyage</li>
+    <li class="is-current">2. Sièges</li>
+    <li>3. Passagers</li>
+    <li>4. Récapitulatif</li>
+    <li>5. Paiement</li>
+    <li>6. Confirmation</li>
+    <li>7. Billet QR</li>
+  </ol>
+
+  <div class="detail-layout">
+    <div class="detail-main">
+      <div class="section-head">
+        <p class="eyebrow">{{ trip.agency.name }}{% if rating.count %} · {{ rating.average }}/5 ({{ rating.count }} avis){% endif %}</p>
+        <h1 class="page-title">{{ trip.route.origin.name }} → {{ trip.route.destination.name }}</h1>
+        <p class="lede">{{ trip.departure_date|date:"l d F Y" }} · départ {{ trip.departure_time|time:"H:i" }}{% if trip.estimated_arrival_time %} · arrivée estimée {{ trip.estimated_arrival_time|time:"H:i" }}{% endif %}</p>
+      </div>
+
+      <section class="panel detail-block">
+        <h2>Informations du trajet</h2>
+        <ul class="detail-list">
+          <li><strong>Agence</strong><span>{{ trip.agency.name }}</span></li>
+          <li><strong>Transporteur</strong><span>{{ trip.agency.name }} (flotte propre)</span></li>
+          <li><strong>Lieu de départ</strong><span>{{ trip.route.origin }}</span></li>
+          <li><strong>Lieu d’arrivée</strong><span>{{ trip.route.destination }}</span></li>
+          <li><strong>Horaires</strong><span>{{ trip.departure_time|time:"H:i" }} → {% if trip.estimated_arrival_time %}{{ trip.estimated_arrival_time|time:"H:i" }}{% else %}selon trafic{% endif %}</span></li>
+          <li><strong>Durée</strong><span>{% if trip.route.estimated_duration_minutes %}{{ trip.route.estimated_duration_minutes }} min{% else %}Non renseignée{% endif %}</span></li>
+          <li><strong>Véhicule</strong><span>{% if trip.bus %}{{ trip.bus.brand }} {{ trip.bus.model_name }} · {{ trip.bus.vehicle_type|default:"Autocar" }} · {{ trip.bus.capacity }} places{% else %}À confirmer{% endif %}</span></li>
+          {% if trip.driver %}<li><strong>Chauffeur</strong><span>{{ trip.driver }}</span></li>{% endif %}
+          <li><strong>Places restantes</strong><span>{{ trip.available_seats }} / {{ trip.total_seats }}</span></li>
+        </ul>
+      </section>
+
+      <section class="panel detail-block">
+        <h2>Conditions de voyage</h2>
+        <p>{{ trip.conditions|default:"Présentez-vous 30 minutes avant le départ. Pièce d’identité obligatoire. Les conditions spécifiques de bagages et d’annulation sont celles de l’agence émettrice." }}</p>
+        <h3>Bagages</h3>
+        <p class="muted">Un bagage en soute et un bagage à main sont généralement acceptés. Vérifiez auprès de l’agence pour les volumes hors norme.</p>
+        <h3>Annulation</h3>
+        <p class="muted">Consultez la <a href="{% url 'public:legal_cancellation' %}">politique d’annulation</a> et les règles de l’agence.</p>
+      </section>
+
+      {% if user.is_authenticated %}
+      <section class="panel detail-block">
+        <h2>Sélection des sièges</h2>
+        <p class="muted">Inventaire partagé avec la vente au guichet — un siège ne peut pas être vendu deux fois.</p>
+        <form method="post" action="{% url 'bookings:create' trip.pk %}" data-seat-form data-unit-price="{{ trip.price }}" id="booking-form">
+          {% csrf_token %}
+          <div class="seat-grid" style="margin:1rem 0;">
+            {% for seat in seats %}
+              <div class="seat {{ seat.status }}" data-seat="{{ seat.number }}">{{ seat.number }}</div>
+            {% empty %}
+              <p class="muted">Plan non généré — l’agence attribuera un siège à la confirmation.</p>
+            {% endfor %}
+          </div>
+          <input type="hidden" name="seats" value="">
+          <div class="form-row form-row-2">
+            <div class="form-group"><label class="label">Nom du passager</label><input class="input" name="passenger_name" value="{{ user.get_full_name }}" required></div>
+            <div class="form-group"><label class="label">Téléphone</label><input class="input" name="passenger_phone" value="{{ user.phone }}"></div>
+          </div>
+        </form>
+      </section>
+      {% endif %}
+    </div>
+
+    <aside class="detail-aside">
+      <div class="booking-panel" data-booking-panel>
+        <p class="eyebrow">Réservation</p>
+        <div class="price">
+          <span data-total-price>{{ trip.price }}</span>
+          <small>CDF <span data-price-label>/ place</span></small>
+        </div>
+        <p class="muted"><span data-seat-count>0</span> siège(s) sélectionné(s)</p>
+        <ul class="detail-list compact">
+          <li><strong>Prix unitaire</strong><span>{{ trip.price }} CDF</span></li>
+          <li><strong>Statut</strong><span>{{ trip.get_status_display }}</span></li>
+          <li><strong>Disponibilité</strong><span>{{ trip.available_seats }} places</span></li>
+        </ul>
+        {% if user.is_authenticated %}
+          <button class="btn btn-accent btn-block btn-lg" type="submit" form="booking-form">Continuer vers le paiement</button>
+        {% else %}
+          <a class="btn btn-accent btn-block btn-lg" href="{% url 'accounts:login' %}?next={{ request.path }}">Se connecter pour réserver</a>
+        {% endif %}
+        <a class="btn btn-ghost-dark btn-block" href="{% url 'agencies_web:detail' trip.agency.slug %}">Voir l’agence</a>
+      </div>
+    </aside>
+  </div>
+</div>
+{% endblock %}

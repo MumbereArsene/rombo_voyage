@@ -1,0 +1,23 @@
+{% extends "layouts/public.html" %}
+{% block title %}Vérifier un billet — Rombo Voyage{% endblock %}
+{% block content %}
+<h1 style="color:var(--graphite);">Vérification publique</h1>
+<form class="search-panel" method="get" action="{% url 'tickets:verify_json' %}" id="verify-form">
+  <div class="form-group"><label class="label">Code / QR</label><input class="input" name="code" required></div>
+  <button class="btn btn-primary" type="submit" style="width:100%;">Vérifier</button>
+</form>
+<pre id="verify-result" class="search-panel" style="display:none;white-space:pre-wrap;"></pre>
+{% endblock %}
+{% block extra_js %}
+<script>
+document.getElementById('verify-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const code = e.target.code.value;
+  const res = await fetch(`{% url 'tickets:verify_json' %}?code=${encodeURIComponent(code)}`);
+  const data = await res.json();
+  const el = document.getElementById('verify-result');
+  el.style.display = 'block';
+  el.textContent = JSON.stringify(data, null, 2);
+});
+</script>
+{% endblock %}

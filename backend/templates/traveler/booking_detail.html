@@ -1,0 +1,13 @@
+{% extends "layouts/traveler.html" %}
+{% block title %}Réservation {{ booking.reference }}{% endblock %}
+{% block content %}
+<div class="container">
+  <h1 class="page-title">{{ booking.reference }}</h1>
+  <div class="panel">
+    <p>{{ booking.trip }}</p>
+    <p>{{ booking.passenger_name }} · {{ booking.get_status_display }}</p>
+    <p class="price">{{ booking.total_price }} <small>CDF</small></p>
+    {% if booking.status == 'pending' %}<a class="btn btn-primary" href="{% url 'bookings:checkout' booking.pk %}">Payer</a>{% endif %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "layouts/traveler.html" %}
+{% block title %}Annulations{% endblock %}
+{% block content %}
+<div class="container"><h1 class="page-title">Annulations</h1>
+{% for b in bookings %}<article class="panel" style="margin-bottom:.75rem;">{{ b.reference }} — {{ b.trip }}</article>
+{% empty %}<div class="empty-state"><strong>Aucune annulation</strong></div>{% endfor %}</div>
+{% endblock %}

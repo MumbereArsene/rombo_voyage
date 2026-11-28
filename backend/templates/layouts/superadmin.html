@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="pro-layout">
+  <aside class="sidebar" x-data="{ open: {gen:true, net:true, ops:true, fin:true, rep:true, sys:true} }">
+    <a class="brand" href="{% url 'superadmin:dashboard' %}">Rombo <span>Admin</span></a>
+    <nav>
+      <button type="button" class="sidebar-group" @click="open.gen=!open.gen">Général</button>
+      <div x-show="open.gen" style="display:flex;flex-direction:column;gap:.25rem;">
+        <a href="{% url 'superadmin:dashboard' %}">Tableau de bord</a>
+        <a href="{% url 'superadmin:agencies' %}">Agences</a>
+        <a href="{% url 'superadmin:subscriptions' %}">Abonnements</a>
+      </div>
+
+      <button type="button" class="sidebar-group" @click="open.net=!open.net">Réseau national</button>
+      <div x-show="open.net" style="display:flex;flex-direction:column;gap:.25rem;">
+        <a href="{% url 'superadmin:geography' %}">Destinations / géographie</a>
+      </div>
+
+      <button type="button" class="sidebar-group" @click="open.ops=!open.ops">Opérations</button>
+      <div x-show="open.ops" style="display:flex;flex-direction:column;gap:.25rem;">
+        <a href="{% url 'superadmin:support' %}">Réclamations / assistance</a>
+        <a href="{% url 'superadmin:reviews' %}">Avis & modération</a>
+      </div>
+
+      <button type="button" class="sidebar-group" @click="open.sys=!open.sys">Système</button>
+      <div x-show="open.sys" style="display:flex;flex-direction:column;gap:.25rem;">
+        <a href="{% url 'superadmin:audit' %}">Journaux d’audit</a>
+        <a href="/api/v1/docs/">API Docs</a>
+      </div>
+
+      <a href="{% url 'accounts:logout' %}">Déconnexion</a>
+    </nav>
+  </aside>
+  <div class="pro-main">
+    {% if messages %}<ul class="messages">{% for message in messages %}<li class="{{ message.tags }}">{{ message }}</li>{% endfor %}</ul>{% endif %}
+    {% block content %}{% endblock %}
+  </div>
+</div>
+<style>
+.sidebar-group{
+  width:100%; text-align:left; background:transparent; border:0; color:#9CA3AF;
+  font:inherit; font-size:.72rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+  padding:.85rem .75rem .35rem; cursor:pointer;
+}
+</style>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "layouts/public.html" %}
+{% block title %}{% if show_results %}{{ result_count }} bus trouvé{{ result_count|pluralize }} — Rombo{% else %}Rechercher un bus — Rombo{% endif %}{% endblock %}
+{% block content %}
+<section class="coa-hero">
+  <div class="coa-container">
+    <h1 class="coa-hero__title">Trouvez votre bus</h1>
+    <p class="coa-hero__sub">Comparez les départs des agences partenaires sur tout le territoire.</p>
+    <div class="coa-product-tabs">
+      <a class="coa-product-tab is-active" href="{% url 'public:search' %}">Bus</a>
+      <a class="coa-product-tab" href="{% url 'public:routes' %}">Trajets</a>
+    </div>
+    {% include "components/booking_widget.html" %}
+  </div>
+</section>
+
+{% if show_results %}
+  {% include "components/trip_results.html" %}
+{% endif %}
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "layouts/traveler.html" %}
+{% block title %}Paiements{% endblock %}
+{% block content %}
+<div class="container"><h1 class="page-title">Historique des paiements</h1>
+{% for p in payments %}<article class="panel" style="margin-bottom:.75rem;"><strong>{{ p.amount }} CDF</strong> — {{ p.get_method_display }} · {{ p.get_status_display }}<p class="muted">{{ p.booking.reference }} · {{ p.created_at }}</p></article>
+{% empty %}<div class="empty-state"><strong>Aucun paiement</strong></div>{% endfor %}</div>
+{% endblock %}

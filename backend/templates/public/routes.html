@@ -1,0 +1,55 @@
+{% extends "layouts/public.html" %}
+{% block title %}Trajets — Rombo Voyage{% endblock %}
+{% block content %}
+<div class="coa-container" style="padding-block:1.5rem 2.5rem;">
+  <div class="section-head">
+    <p class="eyebrow">Liaisons</p>
+    <h1 class="page-title">Trajets</h1>
+    <p class="lede">Choisissez une liaison puis consultez les départs ou réservez.</p>
+  </div>
+
+  <div class="trip-list">
+    {% for r in routes %}
+      <article class="trip-item trip-item--ota">
+        <div class="trip-item-top">
+          <div class="agency-chip">
+            <div class="agency-avatar">{{ r.origin.name|slice:":1"|upper }}{{ r.destination.name|slice:":1"|upper }}</div>
+            <div>
+              <strong>{{ r.origin.name }} → {{ r.destination.name }}</strong>
+              <span>
+                {{ r.agency.name }}
+                {% if r.estimated_duration_minutes %} · {{ r.estimated_duration_minutes }} min{% endif %}
+                {% if r.distance_km %} · {{ r.distance_km }} km{% endif %}
+              </span>
+            </div>
+          </div>
+          {% if r.open_trips %}
+            <span class="badge badge-success">{{ r.open_trips }} départ{{ r.open_trips|pluralize }}</span>
+          {% else %}
+            <span class="badge badge-warning">Pas de départ ouvert</span>
+          {% endif %}
+        </div>
+        <div class="trip-foot">
+          <div class="price">
+            {% if r.from_price %}
+              {{ r.from_price }} <small>CDF à partir de</small>
+            {% else %}
+              <small style="font-size:.9rem;color:#5b677a;">Tarifs selon programmation</small>
+            {% endif %}
+          </div>
+          <div class="trip-actions">
+            <a class="btn btn-ghost-dark btn-sm" href="{% url 'public:route_detail' r.public_slug %}">Voir le trajet</a>
+            <a class="btn btn-ghost-dark btn-sm" href="{% url 'agencies_web:detail' r.agency.slug %}">Agence</a>
+            <a
+              class="btn btn-accent btn-sm"
+              href="{% url 'public:search' %}?origin={{ r.origin_id }}&destination={{ r.destination_id }}#resultats"
+            >Voir les bus</a>
+          </div>
+        </div>
+      </article>
+    {% empty %}
+      <div class="empty-state"><strong>Aucun trajet publié</strong></div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

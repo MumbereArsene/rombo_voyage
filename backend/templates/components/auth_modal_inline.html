@@ -1,0 +1,39 @@
+{% comment %}Modale connexion sur la page courante (arrière-plan flouté réel){% endcomment %}
+{% if not user.is_authenticated %}
+<div
+  class="auth-inline"
+  x-show="authOpen"
+  x-cloak
+  x-transition.opacity.duration.200ms
+  @keydown.escape.window="authOpen=false"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="auth-inline-title"
+>
+  <div class="auth-inline__veil" @click="authOpen=false"></div>
+  <div class="auth-inline__dialog" @click.stop>
+    <button type="button" class="auth-page__close" @click="authOpen=false" aria-label="Fermer">×</button>
+    <div class="auth-page__brand">Romb<span class="coa-logo__o">O</span> Voyage</div>
+    <p class="eyebrow">Espace sécurisé</p>
+    <h2 id="auth-inline-title" class="auth-inline__title">Connexion</h2>
+    <p class="lede">Voyageurs et personnel d’agence. Admin : /voyageromboadmin/</p>
+    <form method="post" action="{% url 'accounts:login' %}">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ request.get_full_path }}">
+      <div class="form-group">
+        <label class="label" for="auth-inline-user">Identifiant</label>
+        <input class="input" id="auth-inline-user" type="text" name="username" required autocomplete="username" placeholder="Nom d'utilisateur ou email">
+      </div>
+      <div class="form-group">
+        <label class="label" for="auth-inline-pass">Mot de passe</label>
+        <input class="input" id="auth-inline-pass" type="password" name="password" required autocomplete="current-password" placeholder="Mot de passe">
+      </div>
+      <button class="btn btn-primary btn-block" type="submit">Se connecter</button>
+    </form>
+    <p class="muted" style="margin-top:1.1rem;text-align:center;">
+      Client ?
+      <a href="{% url 'accounts:register' %}?next={{ request.get_full_path|urlencode }}">Créer un compte voyageur</a>
+    </p>
+  </div>
+</div>
+{% endif %}

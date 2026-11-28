@@ -1,0 +1,39 @@
+{% extends "layouts/traveler.html" %}
+{% block title %}Mes billets — Rombo{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="section-head">
+    <p class="eyebrow">Billetterie</p>
+    <h1 class="page-title">Mes billets</h1>
+    <p class="lede">Présentez le QR à l’embarquement ou téléchargez le PDF.</p>
+  </div>
+  <div class="trip-list">
+    {% for ticket in tickets %}
+      <article class="trip-item">
+        <div class="trip-item-top">
+          <div class="agency-chip">
+            <div class="agency-avatar">QR</div>
+            <div>
+              <strong>{{ ticket.number }}</strong>
+              <span>{{ ticket.agency.name }}</span>
+            </div>
+          </div>
+          <span class="badge badge-{% if ticket.status == 'issued' %}success{% elif ticket.status == 'used' %}info{% else %}danger{% endif %}">{{ ticket.get_status_display }}</span>
+        </div>
+        <p style="margin:.5rem 0 0;"><strong>{{ ticket.passenger_name }}</strong> · siège {{ ticket.seat_number }}</p>
+        <p class="muted">{{ ticket.trip }}</p>
+        <div class="trip-foot">
+          <div class="price">{{ ticket.price }} <small>CDF</small></div>
+          <a class="btn btn-secondary" href="{% url 'tickets:detail' ticket.number %}">Ouvrir</a>
+        </div>
+      </article>
+    {% empty %}
+      <div class="empty-state">
+        <strong>Aucun billet</strong>
+        Réservez un trajet pour obtenir votre billet électronique.
+        <div style="margin-top:1rem;"><a class="btn btn-primary" href="{% url 'public:search' %}">Rechercher</a></div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

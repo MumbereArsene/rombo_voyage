@@ -1,0 +1,35 @@
+{% extends "layouts/traveler.html" %}
+{% block title %}Réservations — Rombo{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="section-head">
+    <p class="eyebrow">Suivi</p>
+    <h1 class="page-title">Mes réservations</h1>
+    <p class="lede">Paiement, confirmation et historique de vos voyages.</p>
+  </div>
+  <div class="trip-list">
+    {% for booking in bookings %}
+      <article class="trip-item">
+        <div class="trip-item-top">
+          <div>
+            <strong>{{ booking.reference }}</strong>
+            <p class="muted" style="margin:.25rem 0 0;">{{ booking.trip }}</p>
+          </div>
+          <span class="badge badge-{% if booking.status == 'paid' %}success{% elif booking.status == 'pending' %}warning{% else %}info{% endif %}">{{ booking.get_status_display }}</span>
+        </div>
+        <div class="trip-foot">
+          <div class="price">{{ booking.total_price }} <small>CDF</small></div>
+          {% if booking.status == 'pending' %}
+            <a class="btn btn-primary" href="{% url 'bookings:checkout' booking.pk %}">Payer</a>
+          {% endif %}
+        </div>
+      </article>
+    {% empty %}
+      <div class="empty-state">
+        <strong>Aucune réservation</strong>
+        Vos prochaines réservations apparaîtront ici.
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

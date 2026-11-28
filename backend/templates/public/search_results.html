@@ -1,0 +1,135 @@
+{% extends "layouts/public.html" %}
+{% block title %}Résultats de recherche — Rombo{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="results-toolbar">
+    <div>
+      <p class="eyebrow">Recherche</p>
+      <h1 class="page-title">Bus disponibles</h1>
+      <p class="lede">{{ result_count }} trajet{{ result_count|pluralize }} trouvé{{ result_count|pluralize }}</p>
+    </div>
+    <form method="get" class="results-sort">
+      {% for key,value in filters.items %}
+        {% if key != "sort" %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endif %}
+      {% endfor %}
+      <label class="label" for="sort">Trier par</label>
+      <select class="input" id="sort" name="sort" onchange="this.form.submit()">
+        <option value="time" {% if filters.sort == "time" or not filters.sort %}selected{% endif %}>Départ le plus proche</option>
+        <option value="price_asc" {% if filters.sort == "price_asc" %}selected{% endif %}>Prix croissant</option>
+        <option value="price_desc" {% if filters.sort == "price_desc" %}selected{% endif %}>Prix décroissant</option>
+        <option value="duration" {% if filters.sort == "duration" %}selected{% endif %}>Durée la plus courte</option>
+        <option value="rating" {% if filters.sort == "rating" %}selected{% endif %}>Agences les mieux notées</option>
+      </select>
+    </form>
+  </div>
+
+  <details class="modify-search">
+    <summary>Modifier la recherche</summary>
+    <div class="ota-hero__widget">
+      {% include "components/booking_widget.html" with filters=filters %}
+    </div>
+  </details>
+
+  <button type="button" class="btn btn-secondary btn-sm filters-toggle" data-filters-toggle>Filtres</button>
+  <div class="filters-backdrop" data-filters-backdrop hidden></div>
+
+  <div class="results-layout">
+    <aside class="results-filters panel" data-filters-panel>
+      <h2>Filtres</h2>
+      <form method="get">
+        {% if filters.origin %}<input type="hidden" name="origin" value="{{ filters.origin }}">{% endif %}
+        {% if filters.destination %}<input type="hidden" name="destination" value="{{ filters.destination }}">{% endif %}
+        {% if filters.date %}<input type="hidden" name="date" value="{{ filters.date }}">{% endif %}
+        {% if filters.return_date %}<input type="hidden" name="return_date" value="{{ filters.return_date }}">{% endif %}
+        {% if filters.passengers %}<input type="hidden" name="passengers" value="{{ filters.passengers }}">{% endif %}
+        {% if filters.trip_type %}<input type="hidden" name="trip_type" value="{{ filters.trip_type }}">{% endif %}
+        {% if filters.sort %}<input type="hidden" name="sort" value="{{ filters.sort }}">{% endif %}
+
+        <div class="form-group">
+          <label class="label">Agence</label>
+          <select class="input" name="agency">
+            <option value="">Toutes</option>
+            {% for a in agencies %}
+              <option value="{{ a.id }}" {% if filters.agency == a.id|stringformat:"s" %}selected{% endif %}>{{ a.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="label">Type de bus</label>
+          <select class="input" name="bus_type">
+            <option value="">Tous</option>
+            <option value="Standard" {% if filters.bus_type == "Standard" %}selected{% endif %}>Standard</option>
+            <option value="Confort" {% if filters.bus_type == "Confort" %}selected{% endif %}>Confort</option>
+            <option value="VIP" {% if filters.bus_type == "VIP" %}selected{% endif %}>VIP</option>
+          </select>
+        </div>
+        <div class="form-row form-row-2">
+          <div class="form-group"><label class="label">Prix min</label><input class="input" type="number" name="price_min" value="{{ filters.price_min }}"></div>
+          <div class="form-group"><label class="label">Prix max</label><input class="input" type="number" name="price_max" value="{{ filters.price_max }}"></div>
+        </div>
+        <div class="form-row form-row-2">
+          <div class="form-group"><label class="label">Départ dès</label><input class="input" type="time" name="time_from" value="{{ filters.time_from }}"></div>
+          <div class="form-group"><label class="label">Départ avant</label><input class="input" type="time" name="time_to" value="{{ filters.time_to }}"></div>
+        </div>
+        <div class="form-group">
+          <label class="label">Durée max (min)</label>
+          <input class="input" type="number" name="duration_max" min="1" value="{{ filters.duration_max }}">
+        </div>
+        <div class="form-group">
+          <label class="label">Places min.</label>
+          <input class="input" type="number" name="seats_min" min="1" value="{{ filters.seats_min }}">
+        </div>
+        <div class="form-group">
+          <label class="label">
+            <input type="checkbox" name="direct_only" value="1" {% if filters.direct_only %}checked{% endif %}>
+            Voyages directs uniquement
+          </label>
+        </div>
+        <p class="muted" style="font-size:.85rem;">Correspondances : prévues dans l’architecture, non activées en V1.</p>
+        <button class="btn btn-primary btn-block" type="submit">Appliquer</button>
+      </form>
+    </aside>
+
+    <div class="trip-list">
+      {% for trip in trips %}
+        <article class="trip-item trip-item--ota">
+          <div class="trip-item-top">
+            <div class="agency-chip">
+              <div class="agency-avatar">{{ trip.agency.name|slice:":2"|upper }}</div>
+              <div>
+                <strong>{{ trip.agency.name }}</strong>
+                <span>
+                  {% if trip.bus %}{{ trip.bus.vehicle_type|default:"Autocar" }}{% else %}Autocar{% endif %}
+                  {% if trip.agency_avg %} · {{ trip.agency_avg|floatformat:1 }}/5{% endif %}
+                </span>
+              </div>
+            </div>
+            <span class="badge badge-{% if trip.available_seats > 5 %}success{% else %}warning{% endif %}">{{ trip.available_seats }} places</span>
+          </div>
+          <div class="route-line">
+            <div class="route-point"><strong>{{ trip.departure_time|time:"H:i" }}</strong><span>{{ trip.route.origin.name }}</span></div>
+            <div class="route-mid">{% if trip.route.estimated_duration_minutes %}{{ trip.route.estimated_duration_minutes }} min{% else %}direct{% endif %}</div>
+            <div class="route-point to"><strong>{% if trip.estimated_arrival_time %}{{ trip.estimated_arrival_time|time:"H:i" }}{% else %}—{% endif %}</strong><span>{{ trip.route.destination.name }}</span></div>
+          </div>
+          <div class="trip-meta">
+            <span>{{ trip.departure_date|date:"l d F Y" }}</span>
+            <span>Voyage direct</span>
+          </div>
+          <div class="trip-foot">
+            <div class="price">{{ trip.price }} <small>CDF / place</small></div>
+            <div class="trip-actions">
+              <a class="btn btn-ghost-dark btn-sm" href="{% url 'public:trip_detail' trip.pk %}">Voir le voyage</a>
+              <a class="btn btn-accent btn-sm" href="{% url 'public:trip_detail' trip.pk %}">Réserver</a>
+            </div>
+          </div>
+        </article>
+      {% empty %}
+        <div class="empty-state">
+          <strong>Aucun bus pour ces critères</strong>
+          Élargissez les filtres ou changez la date.
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

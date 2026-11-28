@@ -1,0 +1,1 @@
+# Reports are computed; no persistent models required for v1.

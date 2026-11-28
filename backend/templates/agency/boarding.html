@@ -1,0 +1,10 @@
+{% extends "layouts/agency.html" %}
+{% block title %}Embarquement{% endblock %}
+{% block content %}
+<h1 style="color:var(--graphite);">Contrôle embarquement</h1>
+<form method="post" class="search-panel" style="max-width:420px;">
+  {% csrf_token %}
+  <div class="form-group"><label class="label">Scanner / saisir le code QR</label><input class="input" name="code" autofocus required placeholder="ROMBO|TKT-..."></div>
+  <button class="btn btn-primary" type="submit" style="width:100%;">Vérifier</button>
+</form>
+{% endblock %}

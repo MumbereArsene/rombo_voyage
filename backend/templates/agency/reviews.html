@@ -1,0 +1,23 @@
+{% extends "layouts/agency.html" %}
+{% block title %}Avis{% endblock %}
+{% block content %}
+<h1 class="page-title">Avis des voyageurs</h1>
+<div class="stat-grid" style="margin-bottom:1rem;">
+  <div class="stat-card"><div class="label">Note moyenne</div><div class="value">{{ stats.average }}/5</div></div>
+  <div class="stat-card"><div class="label">Nombre d'avis</div><div class="value">{{ stats.count }}</div></div>
+</div>
+{% for review in reviews %}
+<article class="panel" style="margin-bottom:.85rem;">
+  <strong>{{ review.rating }}/5</strong> — {{ review.traveler }} · {{ review.created_at|date:"d/m/Y" }}
+  <p>{{ review.comment|default:"Sans commentaire" }}</p>
+  {% if review.response %}<p class="muted">Réponse : {{ review.response.body }}</p>{% endif %}
+  <form method="post" style="margin-top:.75rem;">
+    {% csrf_token %}
+    <input type="hidden" name="review_id" value="{{ review.pk }}">
+    <input type="hidden" name="action" value="respond">
+    <div class="form-group"><input class="input" name="body" placeholder="Répondre à l'avis"></div>
+    <button class="btn btn-secondary btn-sm" type="submit">Répondre</button>
+  </form>
+</article>
+{% empty %}<div class="empty-state"><strong>Aucun avis</strong></div>{% endfor %}
+{% endblock %}

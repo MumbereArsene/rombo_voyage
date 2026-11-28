@@ -1,0 +1,12 @@
+{% extends "layouts/superadmin.html" %}
+{% block title %}Superadmin{% endblock %}
+{% block content %}
+<h1 style="color:var(--graphite);">Supervision plateforme</h1>
+<div class="stat-grid" style="margin-top:1rem;">
+  <div class="stat-card"><div class="label">Agences</div><div class="value">{{ stats.agencies }}</div></div>
+  <div class="stat-card"><div class="label">Validées</div><div class="value">{{ stats.agencies_approved }}</div></div>
+  <div class="stat-card"><div class="label">Voyages</div><div class="value">{{ stats.trips }}</div></div>
+  <div class="stat-card"><div class="label">Réservations</div><div class="value">{{ stats.bookings }}</div></div>
+  <div class="stat-card"><div class="label">Revenus</div><div class="value">{{ stats.revenue }}</div></div>
+</div>
+{% endblock %}

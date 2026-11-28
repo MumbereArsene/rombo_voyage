@@ -1,0 +1,62 @@
+{% extends "layouts/public.html" %}
+{% block title %}{{ route.origin.name }} → {{ route.destination.name }} — Rombo{% endblock %}
+{% block content %}
+<div class="coa-container" style="padding-block:1.5rem 2.5rem;">
+  <div class="section-head">
+    <p class="eyebrow">{{ route.agency.name }}</p>
+    <h1 class="page-title">{{ route.origin.name }} → {{ route.destination.name }}</h1>
+    <p class="lede">
+      {% if route.estimated_duration_minutes %}Durée estimée {{ route.estimated_duration_minutes }} min · {% endif %}
+      {% if route.distance_km %}{{ route.distance_km }} km · {% endif %}
+      Liaison commerciale
+    </p>
+  </div>
+
+  <div class="trip-actions" style="margin-bottom:1.25rem;">
+    <a class="btn btn-accent" href="{{ search_url }}">Rechercher des bus sur ce trajet</a>
+    <a class="btn btn-secondary" href="{% url 'agencies_web:detail' route.agency.slug %}">Voir l’agence</a>
+    <a class="btn btn-ghost-dark" href="{% url 'public:routes' %}">Tous les trajets</a>
+  </div>
+
+  {% if route.description %}
+    <div class="panel" style="margin-bottom:1.25rem;">{{ route.description }}</div>
+  {% endif %}
+
+  <h2 class="agency-day-title">Prochains départs</h2>
+  <div class="trip-list">
+    {% for trip in trips %}
+      <article class="trip-item trip-item--ota">
+        <div class="trip-item-top">
+          <div>
+            <strong>{{ trip.departure_date|date:"l d F Y" }}</strong>
+            <span class="muted" style="display:block;font-size:.9rem;">
+              {{ trip.departure_time|time:"H:i" }}
+              {% if trip.estimated_arrival_time %} → {{ trip.estimated_arrival_time|time:"H:i" }}{% endif %}
+              {% if trip.bus %} · {{ trip.bus.vehicle_type|default:"Autocar" }}{% endif %}
+            </span>
+          </div>
+          <span class="badge badge-{% if trip.available_seats > 5 %}success{% elif trip.available_seats > 0 %}warning{% else %}danger{% endif %}">
+            {{ trip.available_seats }} place{{ trip.available_seats|pluralize }}
+          </span>
+        </div>
+        <div class="trip-foot">
+          <div class="price">{{ trip.price }} <small>CDF / place</small></div>
+          <div class="trip-actions">
+            <a class="btn btn-ghost-dark btn-sm" href="{% url 'public:trip_detail' trip.pk %}">Détail</a>
+            {% if trip.available_seats > 0 %}
+              <a class="btn btn-accent btn-sm" href="{% url 'public:trip_detail' trip.pk %}">Réserver</a>
+            {% endif %}
+          </div>
+        </div>
+      </article>
+    {% empty %}
+      <div class="empty-state">
+        <strong>Aucun départ programmé pour l’instant</strong>
+        <div style="margin-top:1rem;">
+          <a class="btn btn-accent" href="{{ search_url }}">Lancer une recherche</a>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

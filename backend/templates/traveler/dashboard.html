@@ -1,0 +1,25 @@
+{% extends "layouts/traveler.html" %}
+{% block title %}Espace voyageur — Rombo{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="section-head">
+    <p class="eyebrow">Bonjour</p>
+    <h1 class="page-title">{{ user.first_name|default:user.username }}</h1>
+    <p class="lede">Retrouvez vos billets, suivez vos réservations et partez l’esprit tranquille.</p>
+  </div>
+  <div class="stat-grid">
+    <a class="stat-card" href="{% url 'public:search' %}" style="text-decoration:none;">
+      <div class="label">Explorer</div>
+      <div class="value">Trajets</div>
+    </a>
+    <a class="stat-card" href="{% url 'traveler:tickets' %}" style="text-decoration:none;">
+      <div class="label">Billets</div>
+      <div class="value">QR</div>
+    </a>
+    <a class="stat-card" href="{% url 'traveler:bookings' %}" style="text-decoration:none;">
+      <div class="label">Réservations</div>
+      <div class="value">Suivi</div>
+    </a>
+  </div>
+</div>
+{% endblock %}

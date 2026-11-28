@@ -1,0 +1,7 @@
+{% extends "layouts/traveler.html" %}
+{% block title %}Remboursements{% endblock %}
+{% block content %}
+<div class="container"><h1 class="page-title">Remboursements</h1>
+{% for b in bookings %}<article class="panel" style="margin-bottom:.75rem;">{{ b.reference }} — {{ b.get_status_display }}</article>
+{% empty %}<div class="empty-state"><strong>Aucun remboursement</strong></div>{% endfor %}</div>
+{% endblock %}

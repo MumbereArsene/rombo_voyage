@@ -1,0 +1,24 @@
+{% extends "layouts/public.html" %}
+{% block title %}Destinations — Rombo Voyage{% endblock %}
+{% block content %}
+<div class="coa-container" style="padding-block:1.5rem 2.5rem;">
+  <div class="section-head">
+    <p class="eyebrow">Référentiel</p>
+    <h1 class="page-title">Destinations</h1>
+    <p class="lede">Choisissez une ville pour voir les voyages disponibles.</p>
+  </div>
+  <div class="coa-dest-grid">
+    {% for d in destinations %}
+      <a class="coa-dest-item" href="{% url 'public:destination_detail' d.slug %}">
+        <div>
+          <strong>{{ d.name }}</strong>
+          <span>{{ d.province|default:d.country }}</span>
+        </div>
+        <span class="coa-dest-item__price">Voyages →</span>
+      </a>
+    {% empty %}
+      <div class="empty-state"><strong>Aucune destination</strong></div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

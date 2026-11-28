@@ -1,0 +1,81 @@
+{% comment %}Widget recherche style OTA (composition type CheapOair) — bus RDC{% endcomment %}
+<form class="coa-booking" method="get" action="{% url 'public:search' %}#resultats" data-booking-widget>
+  <div class="coa-meta-row">
+    <label>
+      <select name="trip_type" data-trip-type-select>
+        <option value="one_way" {% if filters.trip_type != "round_trip" %}selected{% endif %}>Aller simple</option>
+        <option value="round_trip" {% if filters.trip_type == "round_trip" %}selected{% endif %}>Aller-retour</option>
+      </select>
+    </label>
+    <label>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="3.5"/><path d="M5 19a7 7 0 0 1 14 0"/></svg>
+      <select name="passengers" id="bw-passengers">
+        <option value="1" {% if filters.passengers|default:'1' == '1' %}selected{% endif %}>1 voyageur</option>
+        <option value="2" {% if filters.passengers == '2' %}selected{% endif %}>2 voyageurs</option>
+        <option value="3" {% if filters.passengers == '3' %}selected{% endif %}>3 voyageurs</option>
+        <option value="4" {% if filters.passengers == '4' %}selected{% endif %}>4 voyageurs</option>
+        <option value="5" {% if filters.passengers == '5' %}selected{% endif %}>5 voyageurs</option>
+        <option value="6" {% if filters.passengers == '6' %}selected{% endif %}>6 voyageurs</option>
+      </select>
+    </label>
+    <label>
+      <select name="bus_type" id="bw-bus">
+        <option value="">Toutes catégories</option>
+        <option value="Standard" {% if filters.bus_type == "Standard" %}selected{% endif %}>Standard</option>
+        <option value="Confort" {% if filters.bus_type == "Confort" %}selected{% endif %}>Confort</option>
+        <option value="VIP" {% if filters.bus_type == "VIP" %}selected{% endif %}>VIP</option>
+      </select>
+    </label>
+  </div>
+
+  {# Hidden radios kept for JS compatibility with data-trip-type #}
+  <input type="radio" name="_trip_type_sync" value="one_way" data-trip-type hidden {% if filters.trip_type != "round_trip" %}checked{% endif %}>
+  <input type="radio" name="_trip_type_sync" value="round_trip" data-trip-type hidden {% if filters.trip_type == "round_trip" %}checked{% endif %}>
+
+  <div class="coa-search">
+    <div class="coa-search__fields">
+      <div class="coa-route-row">
+        <div class="coa-field">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="10" r="3"/><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/></svg>
+          <select id="bw-origin" name="origin" required data-origin aria-label="Ville de départ">
+            <option value="">D’où partez-vous ?</option>
+            {% for d in destinations %}
+              <option value="{{ d.id }}" {% if filters.origin == d.id|stringformat:"s" %}selected{% endif %}>{{ d }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <button type="button" class="coa-swap" data-swap aria-label="Inverser départ et destination">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h11M7 7l3-3M7 7l3 3M17 17H6M17 17l-3-3M17 17l-3 3"/></svg>
+        </button>
+
+        <div class="coa-field coa-field--muted">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          <select id="bw-destination" name="destination" required data-destination aria-label="Destination">
+            <option value="">Où allez-vous ?</option>
+            {% for d in destinations %}
+              <option value="{{ d.id }}" {% if filters.destination == d.id|stringformat:"s" %}selected{% endif %}>{{ d }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+
+      <div class="coa-field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>
+        <input id="bw-date" type="date" name="date" required value="{{ filters.date }}" aria-label="Date de départ">
+      </div>
+
+      <div class="coa-field" data-return-wrap {% if filters.trip_type != "round_trip" %}hidden{% endif %}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>
+        <input id="bw-return" type="date" name="return_date" value="{{ filters.return_date }}" aria-label="Date de retour" {% if filters.trip_type == "round_trip" %}required{% endif %}>
+      </div>
+    </div>
+
+    <button class="coa-search__submit" type="submit">Rechercher</button>
+  </div>
+
+  <div class="coa-search__extras">
+    <span style="font-weight:800;color:var(--coa-blue-dark);">Options</span>
+    <label><input type="checkbox" name="direct_only" value="1" {% if filters.direct_only %}checked{% endif %}> Bus directs uniquement</label>
+  </div>
+</form>

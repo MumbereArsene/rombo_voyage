@@ -1,0 +1,28 @@
+{% extends "layouts/superadmin.html" %}
+{% block title %}Créer une agence{% endblock %}
+{% block content %}
+<h1 style="color:var(--graphite);">Créer une agence</h1>
+<p class="muted">Un compte responsable (administrateur agence) est créé en même temps. Il se connectera via l’espace de connexion public.</p>
+
+<form method="post" class="panel" style="max-width:560px;margin-top:1rem;">
+  {% csrf_token %}
+  {% if form.non_field_errors %}
+    <ul class="messages"><li class="error">{{ form.non_field_errors|striptags }}</li></ul>
+  {% endif %}
+  <h2 style="font-size:1.05rem;margin:0 0 .75rem;color:var(--graphite);">Agence</h2>
+  {% for field in form %}
+    {% if forloop.counter == 6 %}
+      <h2 style="font-size:1.05rem;margin:1.25rem 0 .75rem;color:var(--graphite);">Compte responsable</h2>
+    {% endif %}
+    <div class="form-group">
+      <label class="label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+      {{ field }}
+      {% if field.errors %}<p class="muted" style="color:var(--danger);font-size:.85rem;">{{ field.errors|striptags }}</p>{% endif %}
+    </div>
+  {% endfor %}
+  <div style="display:flex;gap:.75rem;margin-top:1rem;">
+    <button class="btn btn-primary" type="submit">Créer l’agence</button>
+    <a class="btn btn-ghost-dark" href="{% url 'superadmin:agencies' %}">Annuler</a>
+  </div>
+</form>
+{% endblock %}

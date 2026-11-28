@@ -1,0 +1,30 @@
+{% extends "layouts/public.html" %}
+{% block title %}Retrouver un billet — Rombo{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="section-head">
+    <p class="eyebrow">Billets</p>
+    <h1 class="page-title">Retrouver un billet</h1>
+    <p class="lede">Saisissez la référence de réservation et le nom exact du voyageur.</p>
+  </div>
+  <form method="get" class="search-board">
+    <div class="form-row form-row-2">
+      <div class="form-group"><label class="label">Référence / n° billet</label><input class="input" name="reference" value="{{ request.GET.reference }}" required></div>
+      <div class="form-group"><label class="label">Nom du voyageur</label><input class="input" name="passenger_name" value="{{ request.GET.passenger_name }}" required></div>
+    </div>
+    <button class="btn btn-primary btn-block" type="submit">Vérifier mon identité et afficher</button>
+  </form>
+  {% if searched %}
+    {% if ticket %}
+      <article class="trip-item" style="margin-top:1rem;">
+        <strong>{{ ticket.number }}</strong>
+        <p>{{ ticket.passenger_name }} · siège {{ ticket.seat_number }}</p>
+        <p class="muted">{{ ticket.trip }} · {{ ticket.agency.name }}</p>
+        <a class="btn btn-secondary" href="{% url 'tickets:detail' ticket.number %}">Ouvrir le billet</a>
+      </article>
+    {% else %}
+      <div class="empty-state" style="margin-top:1rem;"><strong>Aucun billet trouvé</strong>Vérifiez la référence et le nom.</div>
+    {% endif %}
+  {% endif %}
+</div>
+{% endblock %}

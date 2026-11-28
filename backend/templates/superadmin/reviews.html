@@ -1,0 +1,17 @@
+{% extends "layouts/superadmin.html" %}
+{% block title %}Modération avis{% endblock %}
+{% block content %}
+<h1 class="page-title">Avis & modération</h1>
+{% for r in reviews %}
+<article class="panel" style="margin-bottom:.75rem;">
+  <strong>{{ r.agency }}</strong> — {{ r.rating }}/5 · {{ r.get_status_display }}
+  <p>{{ r.comment }}</p>
+  <form method="post">{% csrf_token %}<input type="hidden" name="review_id" value="{{ r.pk }}">
+    <select class="input" name="status" style="max-width:200px;display:inline-block;">
+      <option value="published">Publié</option><option value="hidden">Masqué</option><option value="removed">Supprimé</option>
+    </select>
+    <button class="btn btn-secondary btn-sm" type="submit">Appliquer</button>
+  </form>
+</article>
+{% empty %}<div class="empty-state"><strong>Aucun avis</strong></div>{% endfor %}
+{% endblock %}

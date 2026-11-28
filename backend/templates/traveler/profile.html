@@ -1,0 +1,10 @@
+{% extends "layouts/traveler.html" %}
+{% block title %}Profil{% endblock %}
+{% block content %}
+<h1 style="color:var(--graphite);">Profil</h1>
+<article class="card-trip">
+  <p><strong>{{ user.get_full_name }}</strong></p>
+  <p class="muted">{{ user.email }} · {{ user.phone }}</p>
+  <p class="muted">@{{ user.username }}</p>
+</article>
+{% endblock %}

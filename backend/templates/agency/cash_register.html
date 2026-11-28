@@ -1,0 +1,25 @@
+{% extends "layouts/agency.html" %}
+{% block title %}Caisse{% endblock %}
+{% block content %}
+<p class="eyebrow">Finances</p>
+<h1 class="page-title">Gestion de caisse</h1>
+{% if open_register %}
+  <article class="panel" style="margin-bottom:1rem;">
+    <p><strong>{{ open_register.name }}</strong> — ouverte depuis {{ open_register.opened_at }}</p>
+    <p class="muted">Fond d'ouverture : {{ open_register.opening_balance }} CDF</p>
+    <form method="post" style="margin-top:1rem;">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="close">
+      <div class="form-group"><label class="label">Espèces comptées</label><input class="input" name="counted_cash" required></div>
+      <button class="btn btn-secondary" type="submit">Clôturer la caisse</button>
+    </form>
+  </article>
+{% else %}
+  <form method="post" class="panel" style="margin-bottom:1rem;">
+    {% csrf_token %}
+    <input type="hidden" name="action" value="open">
+    <div class="form-group"><label class="label">Fond d'ouverture</label><input class="input" name="opening_balance" value="0"></div>
+    <button class="btn btn-primary" type="submit">Ouvrir la caisse</button>
+  </form>
+{% endif %}
+{% endblock %}

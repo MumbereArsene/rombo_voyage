@@ -1,0 +1,45 @@
+# Overlay production Hetzner / VPS
+# Usage :
+#   cp deploy/hetzner/env.example .env
+#   docker compose -f docker-compose.yml -f docker-compose.hetzner.yml up -d --build
+#
+# Pour HTTPS : activer le service caddy ci-dessous + éditer deploy/hetzner/Caddyfile
+
+services:
+  web:
+    environment:
+      DEPLOY_TARGET: hetzner
+      DJANGO_DEBUG: "False"
+      WAIT_FOR_DB: "1"
+      SECURE_SSL_REDIRECT: ${SECURE_SSL_REDIRECT:-True}
+    restart: unless-stopped
+
+  db:
+    restart: unless-stopped
+
+  redis:
+    restart: unless-stopped
+
+  celery:
+    restart: unless-stopped
+
+  celery-beat:
+    restart: unless-stopped
+
+  # Décommenter pour HTTPS sur Hetzner
+  # caddy:
+  #   image: caddy:2-alpine
+  #   restart: unless-stopped
+  #   ports:
+  #     - "80:80"
+  #     - "443:443"
+  #   volumes:
+  #     - ./deploy/hetzner/Caddyfile:/etc/caddy/Caddyfile:ro
+  #     - caddy_data:/data
+  #     - caddy_config:/config
+  #   depends_on:
+  #     - web
+
+# volumes:
+#   caddy_data:
+#   caddy_config:

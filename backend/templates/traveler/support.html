@@ -1,0 +1,13 @@
+{% extends "layouts/traveler.html" %}
+{% block title %}Assistance{% endblock %}
+{% block content %}
+<div class="container">
+  <h1 class="page-title">Assistance</h1>
+  <form method="post" class="panel" style="margin-bottom:1rem;">{% csrf_token %}
+    <div class="form-group"><label class="label">Sujet</label><input class="input" name="subject" required></div>
+    <div class="form-group"><label class="label">Message</label><textarea class="input" name="body" rows="4" required></textarea></div>
+    <button class="btn btn-primary" type="submit">Envoyer</button>
+  </form>
+  {% for t in tickets %}<article class="panel" style="margin-bottom:.75rem;"><strong>{{ t.subject }}</strong> · {{ t.get_status_display }}</article>{% endfor %}
+</div>
+{% endblock %}

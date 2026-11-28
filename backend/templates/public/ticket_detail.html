@@ -1,0 +1,15 @@
+{% extends "layouts/public.html" %}
+{% block title %}Billet {{ ticket.number }}{% endblock %}
+{% block content %}
+<article class="card-trip">
+  <h1 style="margin:0;color:var(--bordeaux);">{{ ticket.number }}</h1>
+  <p><strong>{{ ticket.passenger_name }}</strong></p>
+  <p>{{ ticket.trip }}</p>
+  <p>Siège {{ ticket.seat_number }} · {{ ticket.price }} CDF</p>
+  <p class="muted">{{ ticket.agency.name }} · {{ ticket.get_status_display }}</p>
+  <p class="muted" style="word-break:break-all;">QR: {{ ticket.qr_payload }}</p>
+  {% if ticket.pdf_file %}
+    <a class="btn btn-primary" href="{% url 'tickets:pdf' ticket.number %}">Télécharger PDF</a>
+  {% endif %}
+</article>
+{% endblock %}

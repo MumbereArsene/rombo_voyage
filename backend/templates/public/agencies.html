@@ -1,0 +1,32 @@
+{% extends "layouts/public.html" %}
+{% block title %}Agences — Rombo Voyage{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="section-head">
+    <p class="eyebrow">Réseau</p>
+    <h1 class="page-title">Agences partenaires</h1>
+    <p class="lede">Des opérateurs validés, autonomes, prêts à commercialiser leurs départs.</p>
+  </div>
+  <div class="agency-grid">
+    {% for agency in agencies %}
+      <article class="agency-card">
+        <div class="agency-card-banner"></div>
+        <div class="agency-card-body">
+          <div class="agency-avatar">{{ agency.name|slice:":2"|upper }}</div>
+          <h3>{{ agency.name }}</h3>
+          <p>{{ agency.city }}{% if agency.country %} · {{ agency.country }}{% endif %}</p>
+          <p style="margin-top:.55rem;">{{ agency.description|default:"Agence de transport partenaire Rombo Voyage."|truncatewords:22 }}</p>
+          <div style="margin-top:1rem;">
+            <a class="btn btn-secondary btn-sm" href="{% url 'agencies_web:detail' agency.slug %}">Voir les voyages</a>
+          </div>
+        </div>
+      </article>
+    {% empty %}
+      <div class="empty-state">
+        <strong>Aucune agence publiée</strong>
+        Les agences validées apparaîtront ici.
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

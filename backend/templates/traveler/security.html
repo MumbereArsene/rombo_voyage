@@ -1,0 +1,6 @@
+{% extends "layouts/traveler.html" %}
+{% block title %}Sécurité{% endblock %}
+{% block content %}
+<div class="container"><h1 class="page-title">Sécurité du compte</h1>
+<div class="panel"><p>Compte : <strong>{{ user.username }}</strong></p><p class="muted">{{ user.email }}</p><p class="muted">Changez votre mot de passe depuis l'administration si nécessaire.</p></div></div>
+{% endblock %}
