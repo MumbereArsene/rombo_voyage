@@ -53,7 +53,7 @@ def generate_ticket_pdf(ticket) -> ContentFile:
 
         html = f"""
         <html><body style="font-family: sans-serif; padding: 24px;">
-          <h1 style="color:#800020;">Rombo Voyage</h1>
+          <h1 style="color:#1D4ED7;">Rombo Voyage</h1>
           <h2>{ticket.agency.name}</h2>
           <p><strong>Billet:</strong> {ticket.number}</p>
           <p><strong>Voyageur:</strong> {ticket.passenger_name}</p>

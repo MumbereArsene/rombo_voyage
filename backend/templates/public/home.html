@@ -1,14 +1,14 @@
 {% extends "layouts/public.html" %}
-{% block title %}Rombo Voyage — Bus bon marché en RDC{% endblock %}
+{% block title %}Rombo Voyage — Réservez votre bus en RDC{% endblock %}
 {% block content %}
 <section class="coa-hero" aria-label="Recherche de bus">
   <div class="coa-container">
-    <h1 class="coa-hero__title">Bus bon marché — Comparez et économisez</h1>
+    <h1 class="coa-hero__title">Réservez votre bus en quelques minutes</h1>
     <p class="coa-hero__sub">
       {% if from_price %}
         Tarifs à partir de <strong>{{ from_price }} CDF</strong><span class="coa-up" aria-hidden="true">↗</span>
       {% else %}
-        Comparez les agences partenaires sur tout le territoire
+        Trouvez un départ et réservez votre place en ligne
       {% endif %}
     </p>
 
@@ -121,7 +121,7 @@
       <div class="coa-trust__item">
         <div class="coa-trust__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div>
         <strong>Réservation simple</strong>
-        <p>Comparez les bus et réservez en quelques minutes.</p>
+        <p>Choisissez un trajet et réservez en quelques minutes.</p>
       </div>
       <div class="coa-trust__item">
         <div class="coa-trust__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V8a5 5 0 0 1 10 0v3"/></svg></div>
@@ -207,6 +207,7 @@
       </div>
       <div>
         <strong>Découvrir</strong>
+        <a href="{% url 'public:home' %}">Accueil</a>
         <a href="{% url 'public:search' %}">Rechercher un bus</a>
         <a href="{% url 'public:routes' %}">Trajets</a>
         <a href="{% url 'public:agencies' %}">Agences</a>

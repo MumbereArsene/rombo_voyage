@@ -4,7 +4,7 @@
 {% block extra_head %}
   <link rel="stylesheet" href="{% static 'css/coa.css' %}">
   <link rel="stylesheet" href="{% static 'css/auth-modal.css' %}">
-  <meta name="theme-color" content="#0039B2">
+  <meta name="theme-color" content="#1D4ED7">
 {% endblock %}
 {% block body %}
 <div
@@ -22,6 +22,7 @@
       </a>
 
       <nav class="coa-header__nav" aria-label="Navigation principale">
+        <a href="{% url 'public:home' %}">Accueil</a>
         <a href="{% url 'public:search' %}">Rechercher</a>
         <a href="{% url 'public:destinations' %}">Destinations</a>
         <a href="{% url 'public:agencies' %}">Agences</a>

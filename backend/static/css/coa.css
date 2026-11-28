@@ -2,18 +2,19 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
 
 .coa-shell {
-  --coa-blue: #0039b2;
-  --coa-blue-dark: #002066;
-  --coa-blue-mid: #0a4ccc;
-  --coa-orange: #ff4600;
-  --coa-orange-hover: #e03d00;
-  --coa-yellow: #ffd400;
-  --coa-bg: #f5f7fb;
+  /* Palette 10 — Bleu, Rouge & Gris */
+  --coa-blue: #1d4ed7;
+  --coa-blue-dark: #1e3a8a;
+  --coa-blue-mid: #2563eb;
+  --coa-orange: #dc2625;
+  --coa-orange-hover: #b91c1c;
+  --coa-yellow: #dc2625;
+  --coa-bg: #f9fafc;
   --coa-white: #ffffff;
-  --coa-text: #1a2433;
-  --coa-muted: #5b677a;
-  --coa-border: #dce3ef;
-  --coa-shadow: 0 8px 28px rgba(0, 33, 102, 0.12);
+  --coa-text: #111827;
+  --coa-muted: #6b7380;
+  --coa-border: #e5e7eb;
+  --coa-shadow: 0 8px 28px rgba(29, 78, 215, 0.12);
   --coa-radius-pill: 999px;
   --coa-font: "Inter", system-ui, -apple-system, sans-serif;
   font-family: var(--coa-font);
@@ -169,14 +170,14 @@
   font-weight: 700;
   font-size: 0.95rem;
   text-decoration: none !important;
-  box-shadow: 0 2px 8px rgba(0, 33, 102, 0.06);
+  box-shadow: 0 2px 8px rgba(29, 78, 215, 0.06);
 }
 .coa-product-tab svg { width: 18px; height: 18px; }
 .coa-product-tab.is-active {
   background: var(--coa-blue);
   border-color: var(--coa-blue);
   color: #fff;
-  box-shadow: 0 8px 20px rgba(0, 57, 178, 0.28);
+  box-shadow: 0 8px 20px rgba(29, 78, 215, 0.28);
 }
 .coa-product-tab:not(.is-active):hover {
   border-color: var(--coa-blue);
@@ -236,7 +237,7 @@
 .coa-field:focus-within {
   border-color: var(--coa-blue);
   background: #fff;
-  box-shadow: 0 0 0 3px rgba(0, 57, 178, 0.12);
+  box-shadow: 0 0 0 3px rgba(29, 78, 215, 0.12);
 }
 .coa-field svg { width: 20px; height: 20px; color: var(--coa-blue); flex-shrink: 0; }
 .coa-field select,
@@ -292,7 +293,7 @@
   font-weight: 800;
   font-size: 1rem;
   cursor: pointer;
-  box-shadow: 0 10px 24px rgba(255, 70, 0, 0.35);
+  box-shadow: 0 10px 24px rgba(220, 38, 37, 0.35);
 }
 .coa-search__submit:hover { background: var(--coa-orange-hover); }
 
@@ -431,7 +432,7 @@
   overflow: hidden;
   text-decoration: none !important;
   color: inherit;
-  box-shadow: 0 4px 16px rgba(0, 33, 102, 0.06);
+  box-shadow: 0 4px 16px rgba(29, 78, 215, 0.06);
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 .coa-deal-card:hover {
@@ -743,10 +744,10 @@
 .coa-shell .btn-accent {
   background: var(--coa-orange);
   color: #fff;
-  box-shadow: 0 10px 24px rgba(255, 70, 0, 0.28);
+  box-shadow: 0 10px 24px rgba(220, 38, 37, 0.28);
 }
 .coa-shell .btn-accent:hover { background: var(--coa-orange-hover); color: #fff; }
-.coa-shell .btn-primary { background: var(--coa-blue); box-shadow: 0 10px 24px rgba(0, 57, 178, 0.25); }
+.coa-shell .btn-primary { background: var(--coa-blue); box-shadow: 0 10px 24px rgba(29, 78, 215, 0.25); }
 .coa-shell .btn-primary:hover { background: var(--coa-blue-dark); }
 .coa-shell .price { color: var(--coa-blue-dark); }
 .coa-shell .agency-avatar {
@@ -790,7 +791,7 @@ body.auth-backdrop-mode .coa-footer {
   background: var(--coa-blue);
   border-color: var(--coa-blue);
   color: #fff;
-  box-shadow: 0 8px 20px rgba(0, 57, 178, 0.25);
+  box-shadow: 0 8px 20px rgba(29, 78, 215, 0.25);
 }
 .agency-date-chip.is-active span { color: rgba(255,255,255,0.85); }
 .agency-day-title {

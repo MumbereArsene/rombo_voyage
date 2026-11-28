@@ -4,8 +4,8 @@
   "description": "Billetterie multi-agences",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#F9FAFB",
-  "theme_color": "#800020",
+  "background_color": "#F9FAFC",
+  "theme_color": "#1D4ED7",
   "icons": [
     {
       "src": "/static/icons/icon-192.png",

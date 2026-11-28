@@ -74,13 +74,13 @@
 
 .auth-page__close:hover {
   background: #e8eef8;
-  color: #002066;
+  color: #1e3a8a;
 }
 
 .auth-page__brand {
   font-weight: 800;
   font-size: 1.15rem;
-  color: #002066;
+  color: #1e3a8a;
   margin-bottom: 0.85rem;
   letter-spacing: -0.02em;
 }
@@ -91,7 +91,7 @@
   width: 1.2em;
   height: 1.05em;
   margin-inline: 0.05em;
-  background: #ff4600;
+  background: #dc2625;
   color: #fff;
   border-radius: 0.28em;
   font-size: 0.9em;
@@ -100,12 +100,12 @@
 .auth-page__dialog h1 {
   margin: 0 0 0.35rem;
   font-size: 1.65rem;
-  color: #002066;
+  color: #1e3a8a;
   font-weight: 800;
 }
 
 .auth-page__dialog .eyebrow {
-  color: #ff4600;
+  color: #dc2625;
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -137,11 +137,11 @@
 }
 .auth-page__dialog .input:focus {
   outline: none;
-  border-color: #0039b2;
-  box-shadow: 0 0 0 3px rgba(0, 57, 178, 0.15);
+  border-color: #1d4ed7;
+  box-shadow: 0 0 0 3px rgba(29, 78, 215, 0.15);
 }
 .auth-page__dialog .btn-primary {
-  background: #0039b2;
+  background: #1d4ed7;
   border: 0;
   color: #fff;
   min-height: 46px;
@@ -151,7 +151,7 @@
   cursor: pointer;
   margin-top: 0.35rem;
 }
-.auth-page__dialog .btn-primary:hover { background: #002066; }
+.auth-page__dialog .btn-primary:hover { background: #1e3a8a; }
 
 body:has(.auth-page) {
   overflow: hidden;
@@ -201,11 +201,11 @@ body.auth-backdrop-mode .coa-footer {
 .auth-inline__title {
   margin: 0 0 0.35rem;
   font-size: 1.65rem;
-  color: #002066;
+  color: #1e3a8a;
   font-weight: 800;
 }
 .auth-inline .eyebrow {
-  color: #ff4600;
+  color: #dc2625;
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -234,7 +234,7 @@ body.auth-backdrop-mode .coa-footer {
   font: inherit;
 }
 .auth-inline .btn-primary {
-  background: #0039b2;
+  background: #1d4ed7;
   border: 0;
   color: #fff;
   min-height: 46px;
@@ -244,6 +244,6 @@ body.auth-backdrop-mode .coa-footer {
   cursor: pointer;
   margin-top: 0.35rem;
 }
-.auth-inline .btn-primary:hover { background: #002066; }
+.auth-inline .btn-primary:hover { background: #1e3a8a; }
 
 [x-cloak] { display: none !important; }
