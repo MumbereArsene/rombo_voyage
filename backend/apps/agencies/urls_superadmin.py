@@ -1,5 +1,6 @@
 from django.urls import path
 
+from apps.accounts.views import AdminLoginView, AdminLogoutView
 from apps.agencies.views import (
     SuperAdminAgencyCreateView,
     SuperAdminAgencyListView,
@@ -14,6 +15,8 @@ from apps.support.views_superadmin import SupportAdminView
 app_name = "superadmin"
 
 urlpatterns = [
+    path("login/", AdminLoginView.as_view(), name="login"),
+    path("logout/", AdminLogoutView.as_view(), name="logout"),
     path("", SuperAdminDashboardView.as_view(), name="dashboard"),
     path("agencies/", SuperAdminAgencyListView.as_view(), name="agencies"),
     path("agencies/create/", SuperAdminAgencyCreateView.as_view(), name="agency_create"),

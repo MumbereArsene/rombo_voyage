@@ -30,8 +30,39 @@ class LoginForm(AuthenticationForm):
         super().confirm_login_allowed(user)
         if getattr(user, "is_platform_admin", False) or user.is_superuser:
             raise forms.ValidationError(
-                "Les administrateurs se connectent via /voyageromboadmin/.",
+                "Les administrateurs se connectent via l’espace administration.",
                 code="admin_portal_only",
+            )
+
+
+class AdminLoginForm(AuthenticationForm):
+    """Connexion réservée aux administrateurs plateforme."""
+
+    username = forms.CharField(
+        widget=forms.TextInput(
+            attrs={
+                "class": "input",
+                "placeholder": "Identifiant admin",
+                "autocomplete": "username",
+            }
+        )
+    )
+    password = forms.CharField(
+        widget=forms.PasswordInput(
+            attrs={
+                "class": "input",
+                "placeholder": "Mot de passe",
+                "autocomplete": "current-password",
+            }
+        )
+    )
+
+    def confirm_login_allowed(self, user):
+        super().confirm_login_allowed(user)
+        if not (getattr(user, "is_platform_admin", False) or user.is_superuser):
+            raise forms.ValidationError(
+                "Accès réservé aux administrateurs de la plateforme.",
+                code="not_platform_admin",
             )
 
 

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Administration — Rombo Voyage{% endblock %}
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'css/auth-modal.css' %}">
+  <meta name="theme-color" content="#1D4ED7">
+{% endblock %}
+{% block body %}
+<div class="auth-page auth-page--admin">
+  <div class="auth-page__veil" style="opacity:1;background:linear-gradient(145deg,#1e3a8a,#1d4ed7 45%,#111827);"></div>
+
+  <div class="auth-page__dialog" role="dialog" aria-modal="true" aria-labelledby="admin-login-title">
+    <div class="auth-page__brand">Romb<span style="display:inline-grid;place-items:center;width:1.2em;height:1em;background:#dc2625;color:#fff;border-radius:.2em;font-size:.9em;">O</span> Voyage</div>
+    <p class="eyebrow">Administration nationale</p>
+    <h1 id="admin-login-title">Espace admin</h1>
+    <p class="lede">Connexion réservée aux administrateurs de la plateforme.</p>
+
+    <form method="post" action="{% url 'superadmin:login' %}">
+      {% csrf_token %}
+      {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+      {% if form.non_field_errors %}
+        <ul class="messages"><li class="error">{{ form.non_field_errors|striptags }}</li></ul>
+      {% endif %}
+      <div class="form-group">
+        <label class="label" for="id_username">Identifiant</label>
+        {{ form.username }}
+      </div>
+      <div class="form-group">
+        <label class="label" for="id_password">Mot de passe</label>
+        {{ form.password }}
+      </div>
+      <button class="btn btn-primary btn-block" type="submit">Accéder au tableau de bord</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

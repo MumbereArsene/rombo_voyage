@@ -5,7 +5,7 @@ from django.shortcuts import redirect
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, TemplateView
 
-from apps.accounts.forms import LoginForm, RegisterForm
+from apps.accounts.forms import AdminLoginForm, LoginForm, RegisterForm
 from apps.core.mixins import TravelerRequiredMixin
 
 
@@ -53,6 +53,30 @@ class RegisterView(CreateView):
 
 class UserLogoutView(LogoutView):
     next_page = reverse_lazy("public:home")
+    http_method_names = ["get", "post", "options"]
+
+    def get(self, request, *args, **kwargs):
+        return self.post(request, *args, **kwargs)
+
+
+class AdminLoginView(LoginView):
+    template_name = "superadmin/login.html"
+    authentication_form = AdminLoginForm
+    redirect_authenticated_user = True
+
+    def get_success_url(self):
+        return self.get_redirect_url() or reverse_lazy("superadmin:dashboard")
+
+    def dispatch(self, request, *args, **kwargs):
+        if request.user.is_authenticated:
+            if getattr(request.user, "is_platform_admin", False) or request.user.is_superuser:
+                return redirect("superadmin:dashboard")
+            return redirect("public:home")
+        return super().dispatch(request, *args, **kwargs)
+
+
+class AdminLogoutView(LogoutView):
+    next_page = reverse_lazy("superadmin:login")
     http_method_names = ["get", "post", "options"]
 
     def get(self, request, *args, **kwargs):

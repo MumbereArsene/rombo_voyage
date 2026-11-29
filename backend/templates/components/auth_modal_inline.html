@@ -16,7 +16,7 @@
     <div class="auth-page__brand">Romb<span class="coa-logo__o">O</span> Voyage</div>
     <p class="eyebrow">Espace sécurisé</p>
     <h2 id="auth-inline-title" class="auth-inline__title">Connexion</h2>
-    <p class="lede">Voyageurs et personnel d’agence. Admin : /voyageromboadmin/</p>
+    <p class="lede">Espace voyageurs et personnel d’agence.</p>
     <form method="post" action="{% url 'accounts:login' %}">
       {% csrf_token %}
       <input type="hidden" name="next" value="{{ request.get_full_path }}">

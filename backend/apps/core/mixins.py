@@ -24,7 +24,10 @@ class SuperAdminRequiredMixin(LoginRequiredMixin, UserPassesTestMixin):
     login_url = "/voyageromboadmin/login/"
 
     def test_func(self):
-        return getattr(self.request.user, "is_platform_admin", False)
+        user = self.request.user
+        return bool(
+            getattr(user, "is_platform_admin", False) or getattr(user, "is_superuser", False)
+        )
 
 
 class TravelerRequiredMixin(LoginRequiredMixin):
