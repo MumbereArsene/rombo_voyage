@@ -1,0 +1,30 @@
+{% extends "layouts/agency.html" %}
+{% block title %}Commissions{% endblock %}
+{% block content %}
+<h1 style="color:var(--graphite);">Commissions VoyageRombo</h1>
+<div class="stat-grid" style="margin-top:1rem;">
+  <div class="stat-card"><div class="label">Dues</div><div class="value">{{ balance.due }}</div></div>
+  <div class="stat-card"><div class="label">Réglées</div><div class="value">{{ balance.settled }}</div></div>
+  <div class="stat-card"><div class="label">Solde</div><div class="value">{{ balance.balance }}</div></div>
+</div>
+<h2 style="margin-top:1.5rem;">Écritures</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Date</th><th>Canal</th><th>Brut</th><th>Commission</th><th>Net</th><th>Statut</th></tr></thead>
+    <tbody>
+      {% for e in entries %}
+      <tr>
+        <td>{{ e.created_at|date:"d/m/Y H:i" }}</td>
+        <td>{{ e.channel }}</td>
+        <td>{{ e.gross_amount }}</td>
+        <td>{{ e.commission_amount }}</td>
+        <td>{{ e.agency_net_amount }}</td>
+        <td>{{ e.get_status_display }}</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="6">Aucune commission.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

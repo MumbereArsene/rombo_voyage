@@ -5,56 +5,73 @@
     <a class="brand" href="{% url 'agency:dashboard' %}">Rombo <span>Agence</span></a>
     {% if request.agency %}<p class="agency-label">{{ request.agency.name }}</p>{% endif %}
     <nav>
+      {% if agency_caps.dashboard %}
       <button type="button" class="sidebar-group" @click="open.gen=!open.gen">Général</button>
       <div x-show="open.gen" style="display:flex;flex-direction:column;gap:.25rem;">
         <a href="{% url 'agency:dashboard' %}">Tableau de bord</a>
       </div>
+      {% endif %}
 
+      {% if agency_caps.destinations or agency_caps.routes or agency_caps.trips or agency_caps.fleet %}
       <button type="button" class="sidebar-group" @click="open.exp=!open.exp">Exploitation</button>
       <div x-show="open.exp" style="display:flex;flex-direction:column;gap:.25rem;">
-        <a href="{% url 'agency:destinations' %}">Destinations</a>
-        <a href="{% url 'agency:routes' %}">Trajets</a>
-        <a href="{% url 'agency:trips' %}">Voyages</a>
-        <a href="{% url 'agency:trips_calendar' %}">Calendrier</a>
-        <a href="{% url 'agency:fleet' %}">Flotte</a>
-        <a href="{% url 'agency:drivers' %}">Chauffeurs</a>
+        {% if agency_caps.destinations %}<a href="{% url 'agency:destinations' %}">Destinations</a>{% endif %}
+        {% if agency_caps.routes %}<a href="{% url 'agency:routes' %}">Trajets</a>{% endif %}
+        {% if agency_caps.trips %}<a href="{% url 'agency:trips' %}">Voyages</a>{% endif %}
+        {% if agency_caps.trips %}<a href="{% url 'agency:trips_calendar' %}">Calendrier</a>{% endif %}
+        {% if agency_caps.fleet %}<a href="{% url 'agency:fleet' %}">Flotte</a>{% endif %}
+        {% if agency_caps.drivers %}<a href="{% url 'agency:drivers' %}">Chauffeurs</a>{% endif %}
       </div>
+      {% endif %}
 
+      {% if agency_caps.counter or agency_caps.bookings or agency_caps.sales %}
       <button type="button" class="sidebar-group" @click="open.com=!open.com">Commercial</button>
       <div x-show="open.com" style="display:flex;flex-direction:column;gap:.25rem;">
-        <a href="{% url 'agency:counter' %}">Vente au guichet</a>
-        <a href="{% url 'agency:bookings' %}">Réservations</a>
-        <a href="{% url 'agency:sales_history' %}">Historique des ventes</a>
+        {% if agency_caps.counter %}<a href="{% url 'agency:counter' %}">Vente au guichet</a>{% endif %}
+        {% if agency_caps.bookings %}<a href="{% url 'agency:bookings' %}">Réservations</a>{% endif %}
+        {% if agency_caps.sales %}<a href="{% url 'agency:sales_history' %}">Historique des ventes</a>{% endif %}
       </div>
+      {% endif %}
 
+      {% if agency_caps.boarding or agency_caps.devices %}
       <button type="button" class="sidebar-group" @click="open.ops=!open.ops">Opérations</button>
       <div x-show="open.ops" style="display:flex;flex-direction:column;gap:.25rem;">
-        <a href="{% url 'agency:boarding' %}">Embarquement</a>
-        <a href="{% url 'agency:devices' %}">Appareils de contrôle</a>
+        {% if agency_caps.boarding %}<a href="{% url 'agency:boarding' %}">Embarquement</a>{% endif %}
+        {% if agency_caps.devices %}<a href="{% url 'agency:devices' %}">Appareils de contrôle</a>{% endif %}
       </div>
+      {% endif %}
 
+      {% if agency_caps.finance or agency_caps.cash or agency_caps.commissions %}
       <button type="button" class="sidebar-group" @click="open.fin=!open.fin">Finances</button>
       <div x-show="open.fin" style="display:flex;flex-direction:column;gap:.25rem;">
-        <a href="{% url 'agency:finance' %}">Finances</a>
-        <a href="{% url 'agency:cash' %}">Caisse</a>
-        <a href="{% url 'agency:cash_history' %}">Clôtures</a>
+        {% if agency_caps.finance %}<a href="{% url 'agency:finance' %}">Finances</a>{% endif %}
+        {% if agency_caps.cash %}<a href="{% url 'agency:cash' %}">Caisse</a>{% endif %}
+        {% if agency_caps.cash %}<a href="{% url 'agency:cash_history' %}">Clôtures</a>{% endif %}
+        {% if agency_caps.commissions %}<a href="{% url 'agency:commissions' %}">Commissions</a>{% endif %}
       </div>
+      {% endif %}
 
+      {% if agency_caps.partnerships %}
       <button type="button" class="sidebar-group" @click="open.part=!open.part">Partenariats</button>
       <div x-show="open.part" style="display:flex;flex-direction:column;gap:.25rem;">
         <a href="{% url 'agency:partnerships' %}">Agences partenaires</a>
       </div>
+      {% endif %}
 
+      {% if agency_caps.reviews %}
       <button type="button" class="sidebar-group" @click="open.rep=!open.rep">Réputation</button>
       <div x-show="open.rep" style="display:flex;flex-direction:column;gap:.25rem;">
         <a href="{% url 'agency:reviews' %}">Avis voyageurs</a>
       </div>
+      {% endif %}
 
+      {% if agency_caps.staff or agency_caps.settings %}
       <button type="button" class="sidebar-group" @click="open.cfg=!open.cfg">Configuration</button>
       <div x-show="open.cfg" style="display:flex;flex-direction:column;gap:.25rem;">
-        <a href="{% url 'agency:staff' %}">Personnel</a>
-        <a href="{% url 'agency:settings' %}">Paramètres</a>
+        {% if agency_caps.staff %}<a href="{% url 'agency:staff' %}">Personnel</a>{% endif %}
+        {% if agency_caps.settings %}<a href="{% url 'agency:settings' %}">Paramètres</a>{% endif %}
       </div>
+      {% endif %}
 
       <a href="{% url 'accounts:logout' %}">Déconnexion</a>
     </nav>
@@ -70,5 +87,6 @@
   font:inherit; font-size:.72rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
   padding:.85rem .75rem .35rem; cursor:pointer;
 }
+.sidebar a { display:flex; align-items:center; gap:.55rem; }
 </style>
 {% endblock %}

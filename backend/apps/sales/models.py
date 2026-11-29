@@ -32,6 +32,8 @@ class Sale(AgencyScopedModel):
     )
     channel = models.CharField(max_length=20, choices=Channel.choices, default=Channel.COUNTER)
     amount = models.DecimalField(max_digits=12, decimal_places=2)
+    commission_amount = models.DecimalField(max_digits=12, decimal_places=2, default=0)
+    agency_net_amount = models.DecimalField(max_digits=12, decimal_places=2, default=0)
     payment_method = models.CharField(max_length=32)
     status = models.CharField(max_length=20, choices=Status.choices, default=Status.COMPLETED)
     cash_register = models.ForeignKey(

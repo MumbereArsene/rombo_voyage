@@ -1,11 +1,11 @@
 {% extends "layouts/superadmin.html" %}
 {% block title %}Agences{% endblock %}
+{% block page_heading %}Agences{% endblock %}
 {% block content %}
 <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1rem;">
   <h1 style="color:var(--graphite);margin:0;">Agences</h1>
   <a class="btn btn-primary" href="{% url 'superadmin:agency_create' %}">Créer une agence</a>
 </div>
-<p class="muted" style="margin-bottom:1rem;">Les agences et leurs comptes responsables sont créés uniquement par l’administration nationale.</p>
 <div class="table-wrap">
   <table>
     <thead>
@@ -15,6 +15,7 @@
         <th>Responsable</th>
         <th>Validation</th>
         <th>Actif</th>
+        <th>Actions</th>
       </tr>
     </thead>
     <tbody>
@@ -25,9 +26,16 @@
           <td>{{ a.owner.username }}</td>
           <td>{{ a.get_validation_status_display }}</td>
           <td>{{ a.is_active|yesno:"Oui,Non" }}</td>
+          <td style="display:flex;gap:.35rem;flex-wrap:wrap;">
+            <a class="btn btn-secondary btn-sm" href="{% url 'superadmin:agency_edit' a.id %}">Modifier</a>
+            <form method="post" action="{% url 'superadmin:agency_status' a.id %}">{% csrf_token %}
+              <button class="btn btn-secondary btn-sm" name="action" value="approve" type="submit">Valider</button>
+              <button class="btn btn-secondary btn-sm" name="action" value="suspend" type="submit">Suspendre</button>
+            </form>
+          </td>
         </tr>
       {% empty %}
-        <tr><td colspan="5">Aucune agence — créez la première.</td></tr>
+        <tr><td colspan="6">Aucune agence — créez la première.</td></tr>
       {% endfor %}
     </tbody>
   </table>

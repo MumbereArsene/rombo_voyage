@@ -1,0 +1,59 @@
+{% extends "layouts/superadmin.html" %}
+{% block title %}Commissions{% endblock %}
+{% block page_heading %}Commissions{% endblock %}
+{% block content %}
+<div style="display:flex;gap:1rem;flex-wrap:wrap;align-items:center;justify-content:space-between;">
+  <h1 style="margin:0;color:#111827;font-size:1.45rem;">Commissions plateforme</h1>
+  <a class="btn btn-primary" href="{% url 'superadmin:commission_rule_create' %}">Nouvelle règle</a>
+</div>
+
+<h2 style="margin-top:1.5rem;">Soldes par agence</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Agence</th><th>Dues</th><th>Réglées</th><th>Solde</th><th>Règlement</th></tr></thead>
+    <tbody>
+      {% for row in rows %}
+      <tr>
+        <td>{{ row.agency.name }}</td>
+        <td>{{ row.due }}</td>
+        <td>{{ row.settled }}</td>
+        <td><strong>{{ row.balance }}</strong></td>
+        <td>
+          <form method="post" action="{% url 'superadmin:settlement_create' %}" style="display:flex;gap:.35rem;align-items:center;">
+            {% csrf_token %}
+            <input type="hidden" name="agency_id" value="{{ row.agency.id }}">
+            <input class="input" style="width:110px;" name="amount" value="{{ row.due }}" required>
+            <button class="btn btn-secondary btn-sm" type="submit">Enregistrer</button>
+          </form>
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5">Aucune commission générée.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<h2 style="margin-top:1.5rem;">Règles</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Nom</th><th>Portée</th><th>Mode</th><th>Valeur</th><th>Canal</th><th>Actif</th></tr></thead>
+    <tbody>
+      {% for r in rules %}
+      <tr>
+        <td>{{ r.name }}</td>
+        <td>{{ r.get_scope_display }}{% if r.agency %} — {{ r.agency.name }}{% endif %}</td>
+        <td>{{ r.get_mode_display }}</td>
+        <td>{% if r.mode == 'fixed' %}{{ r.fixed_amount }} / billet{% else %}{{ r.percent }} %{% endif %}</td>
+        <td>{{ r.channel|default:"Tous" }}</td>
+        <td>{{ r.is_active|yesno:"Oui,Non" }}</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="6">Aucune règle (défaut settings utilisé).</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<p style="margin-top:1rem;"><a href="{% url 'superadmin:settlements' %}">Historique des règlements →</a></p>
+{% endblock %}

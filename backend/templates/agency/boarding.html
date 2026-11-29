@@ -2,9 +2,48 @@
 {% block title %}Embarquement{% endblock %}
 {% block content %}
 <h1 style="color:var(--graphite);">Contrôle embarquement</h1>
-<form method="post" class="search-panel" style="max-width:420px;">
+<form method="post" class="search-panel" style="max-width:480px;" x-data="{ scanning: false }">
   {% csrf_token %}
-  <div class="form-group"><label class="label">Scanner / saisir le code QR</label><input class="input" name="code" autofocus required placeholder="ROMBO|TKT-..."></div>
-  <button class="btn btn-primary" type="submit" style="width:100%;">Vérifier</button>
+  <div class="form-group">
+    <label class="label">Voyage à contrôler</label>
+    <select class="input" name="trip_id" required>
+      <option value="">— Choisir —</option>
+      {% for t in trips %}
+        <option value="{{ t.id }}">{{ t.route }} — {{ t.departure_date }} {{ t.departure_time }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="form-group">
+    <label class="label">Code QR / numéro billet</label>
+    <input class="input" name="code" id="boarding-code" autofocus required placeholder="ROMBO… ou TKT-…">
+  </div>
+  <div class="form-group">
+    <button class="btn btn-secondary" type="button" @click="
+      if (!('BarcodeDetector' in window)) { alert('Scan caméra non supporté sur ce navigateur.'); return; }
+      scanning = true;
+      navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } }).then(async stream => {
+        const video = document.getElementById('qr-video');
+        video.srcObject = stream; await video.play();
+        const detector = new BarcodeDetector({ formats: ['qr_code'] });
+        const tick = async () => {
+          if (!scanning) { stream.getTracks().forEach(t => t.stop()); return; }
+          try {
+            const codes = await detector.detect(video);
+            if (codes.length) {
+              document.getElementById('boarding-code').value = codes[0].rawValue;
+              scanning = false;
+              stream.getTracks().forEach(t => t.stop());
+              video.srcObject = null;
+              return;
+            }
+          } catch (e) {}
+          requestAnimationFrame(tick);
+        };
+        tick();
+      }).catch(() => alert('Caméra indisponible'));
+    ">Scanner (caméra)</button>
+  </div>
+  <video id="qr-video" playsinline muted style="width:100%;max-height:220px;border-radius:12px;display:none;" x-show="scanning"></video>
+  <button class="btn btn-primary" type="submit" style="width:100%;margin-top:.75rem;">Vérifier</button>
 </form>
 {% endblock %}

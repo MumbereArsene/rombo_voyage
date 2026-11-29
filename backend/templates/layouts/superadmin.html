@@ -1,46 +1,358 @@
 {% extends "base.html" %}
+{% block body_class %}sa-body{% endblock %}
 {% block body %}
-<div class="pro-layout">
-  <aside class="sidebar" x-data="{ open: {gen:true, net:true, ops:true, fin:true, rep:true, sys:true} }">
-    <a class="brand" href="{% url 'superadmin:dashboard' %}">Rombo <span>Admin</span></a>
-    <nav>
-      <button type="button" class="sidebar-group" @click="open.gen=!open.gen">Général</button>
-      <div x-show="open.gen" style="display:flex;flex-direction:column;gap:.25rem;">
-        <a href="{% url 'superadmin:dashboard' %}">Tableau de bord</a>
-        <a href="{% url 'superadmin:agencies' %}">Agences</a>
-        <a href="{% url 'superadmin:subscriptions' %}">Abonnements</a>
-      </div>
+<div class="sa-shell" x-data="{ navOpen: false }">
+  <div class="sa-overlay" x-show="navOpen" x-cloak @click="navOpen = false"></div>
 
-      <button type="button" class="sidebar-group" @click="open.net=!open.net">Réseau national</button>
-      <div x-show="open.net" style="display:flex;flex-direction:column;gap:.25rem;">
-        <a href="{% url 'superadmin:geography' %}">Destinations / géographie</a>
-      </div>
+  <aside class="sa-sidebar" :class="{ 'is-open': navOpen }">
+    <div class="sa-sidebar__top">
+      <a class="sa-brand" href="{% url 'superadmin:dashboard' %}">
+        Romb<span class="sa-brand__o">O</span>
+        <span class="sa-brand__sub">Admin</span>
+      </a>
+      <button type="button" class="sa-sidebar__close" @click="navOpen = false" aria-label="Fermer le menu">×</button>
+    </div>
 
-      <button type="button" class="sidebar-group" @click="open.ops=!open.ops">Opérations</button>
-      <div x-show="open.ops" style="display:flex;flex-direction:column;gap:.25rem;">
-        <a href="{% url 'superadmin:support' %}">Réclamations / assistance</a>
-        <a href="{% url 'superadmin:reviews' %}">Avis & modération</a>
-      </div>
+    <p class="sa-sidebar__role">Administration nationale</p>
 
-      <button type="button" class="sidebar-group" @click="open.sys=!open.sys">Système</button>
-      <div x-show="open.sys" style="display:flex;flex-direction:column;gap:.25rem;">
-        <a href="{% url 'superadmin:audit' %}">Journaux d’audit</a>
-        <a href="/api/v1/docs/">API Docs</a>
-      </div>
+    <nav class="sa-nav" aria-label="Menu administration">
+      <p class="sa-nav__label">Général</p>
+      <a href="{% url 'superadmin:dashboard' %}" class="{% if request.resolver_match.url_name == 'dashboard' %}is-active{% endif %}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+        <span>Tableau de bord</span>
+      </a>
+      <a href="{% url 'superadmin:agencies' %}" class="{% if request.resolver_match.url_name == 'agencies' or request.resolver_match.url_name == 'agency_create' or request.resolver_match.url_name == 'agency_edit' %}is-active{% endif %}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18"/><path d="M6 12h12M6 16h12M10 6h4M4 22h16"/></svg>
+        <span>Agences</span>
+      </a>
+      <a href="{% url 'superadmin:subscriptions' %}" class="{% if request.resolver_match.url_name == 'subscriptions' %}is-active{% endif %}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h2M11 15h4"/></svg>
+        <span>Abonnements</span>
+      </a>
+      <a href="{% url 'superadmin:commissions' %}" class="{% if 'commission' in request.resolver_match.url_name or request.resolver_match.url_name == 'settlements' %}is-active{% endif %}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 10h4.5a1.5 1.5 0 0 1 0 3H9"/></svg>
+        <span>Commissions</span>
+      </a>
 
-      <a href="{% url 'superadmin:logout' %}">Déconnexion</a>
+      <p class="sa-nav__label">Réseau</p>
+      <a href="{% url 'superadmin:geography' %}" class="{% if request.resolver_match.url_name == 'geography' %}is-active{% endif %}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+        <span>Destinations / géographie</span>
+      </a>
+
+      <p class="sa-nav__label">Opérations</p>
+      <a href="{% url 'superadmin:support' %}" class="{% if request.resolver_match.url_name == 'support' %}is-active{% endif %}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7v2.2L3.5 14.5A1 1 0 0 0 4.4 16H8v1a4 4 0 0 0 8 0v-1h3.6a1 1 0 0 0 .9-1.5L18 11.2V9a7 7 0 0 0-7-7z"/></svg>
+        <span>Réclamations</span>
+      </a>
+      <a href="{% url 'superadmin:reviews' %}" class="{% if request.resolver_match.url_name == 'reviews' %}is-active{% endif %}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m12 3 2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.9 7.2 18.9l.9-5.4L4.2 8.7l5.4-.8L12 3z"/></svg>
+        <span>Avis & modération</span>
+      </a>
+
+      <p class="sa-nav__label">Système</p>
+      <a href="{% url 'superadmin:audit' %}" class="{% if request.resolver_match.url_name == 'audit' %}is-active{% endif %}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h4"/></svg>
+        <span>Journaux d’audit</span>
+      </a>
+      <a href="/api/v1/docs/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/><path d="M10 3h6l4 4v6"/><path d="M14 3v4h4M9 14h3M9 18h6"/></svg>
+        <span>API Docs</span>
+      </a>
     </nav>
+
+    <div class="sa-sidebar__foot">
+      {% if user.is_authenticated %}
+        <p class="sa-sidebar__user">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+          <span>{{ user.username }}</span>
+        </p>
+      {% endif %}
+      <a class="sa-logout" href="{% url 'superadmin:logout' %}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg>
+        <span>Déconnexion</span>
+      </a>
+    </div>
   </aside>
-  <div class="pro-main">
-    {% if messages %}<ul class="messages">{% for message in messages %}<li class="{{ message.tags }}">{{ message }}</li>{% endfor %}</ul>{% endif %}
-    {% block content %}{% endblock %}
+
+  <div class="sa-main">
+    <header class="sa-topbar">
+      <button type="button" class="sa-menu-btn" @click="navOpen = true" aria-label="Ouvrir le menu">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="sa-topbar__title">{% block page_heading %}Administration{% endblock %}</div>
+      <a class="sa-topbar__home" href="{% url 'public:home' %}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1v-10.5z"/></svg>
+        <span>Site public</span>
+      </a>
+    </header>
+
+    <div class="sa-content">
+      {% if messages %}
+        <ul class="messages">
+          {% for message in messages %}
+            <li class="{{ message.tags }}">{{ message }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+      {% block content %}{% endblock %}
+    </div>
   </div>
 </div>
+
 <style>
-.sidebar-group{
-  width:100%; text-align:left; background:transparent; border:0; color:#9CA3AF;
-  font:inherit; font-size:.72rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
-  padding:.85rem .75rem .35rem; cursor:pointer;
+[x-cloak] { display: none !important; }
+
+.sa-body { margin: 0; background: #f9fafc; }
+
+.sa-shell {
+  display: flex;
+  min-height: 100vh;
+  background: #f9fafc;
+  color: #111827;
+}
+
+.sa-sidebar {
+  width: 280px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #1e3a8a 0%, #1d4ed7 55%, #1e40af 100%);
+  color: #fff;
+  padding: 1.25rem 1rem 1rem;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  z-index: 40;
+}
+
+.sa-sidebar__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.35rem;
+}
+
+.sa-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  color: #fff !important;
+  text-decoration: none !important;
+  font-weight: 800;
+  font-size: 1.35rem;
+  letter-spacing: -0.03em;
+}
+.sa-brand__o {
+  display: inline-grid;
+  place-items: center;
+  width: 1.25em;
+  height: 1.05em;
+  margin-inline: 0.05em;
+  background: #dc2625;
+  color: #fff;
+  border-radius: 0.25em;
+  font-size: 0.9em;
+}
+.sa-brand__sub {
+  margin-left: 0.35rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: rgba(255,255,255,0.75);
+}
+
+.sa-sidebar__close {
+  display: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 0;
+  border-radius: 0.55rem;
+  background: rgba(255,255,255,0.12);
+  color: #fff;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.sa-sidebar__role {
+  margin: 0 0 1.25rem;
+  padding: 0 0.35rem;
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.65);
+}
+
+.sa-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  flex: 1;
+}
+
+.sa-nav__label {
+  margin: 0.95rem 0 0.35rem;
+  padding: 0 0.65rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.55);
+}
+.sa-nav__label:first-child { margin-top: 0; }
+
+.sa-nav a {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: rgba(255,255,255,0.9) !important;
+  text-decoration: none !important;
+  padding: 0.72rem 0.85rem;
+  border-radius: 0.7rem;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+.sa-nav a svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex-shrink: 0;
+  opacity: 0.9;
+}
+.sa-nav a:hover {
+  background: rgba(255,255,255,0.12);
+  color: #fff !important;
+}
+.sa-nav a.is-active {
+  background: #fff;
+  color: #1d4ed7 !important;
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.18);
+}
+.sa-nav a.is-active svg { opacity: 1; }
+
+.sa-sidebar__foot {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255,255,255,0.15);
+}
+.sa-sidebar__user {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0 0 0.55rem;
+  padding: 0 0.35rem;
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.7);
+}
+.sa-sidebar__user svg {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+.sa-logout {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: 0.7rem;
+  color: #fff !important;
+  text-decoration: none !important;
+  background: rgba(220, 38, 37, 0.22);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.sa-logout svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  flex-shrink: 0;
+}
+.sa-logout:hover { background: rgba(220, 38, 37, 0.38); }
+
+.sa-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.sa-topbar {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.85rem 1.25rem;
+  background: #fff;
+  border-bottom: 1px solid #e5e7eb;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+.sa-topbar__title {
+  flex: 1;
+  font-weight: 700;
+  color: #111827;
+}
+.sa-topbar__home {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #1d4ed7;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+.sa-topbar__home svg {
+  width: 1rem;
+  height: 1rem;
+}
+.sa-menu-btn {
+  display: none;
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.65rem;
+  background: #fff;
+  padding: 0.55rem;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+}
+.sa-menu-btn span {
+  display: block;
+  height: 2px;
+  background: #1d4ed7;
+  border-radius: 2px;
+}
+
+.sa-content {
+  padding: 1.35rem 1.35rem 2rem;
+  flex: 1;
+}
+
+.sa-overlay {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .sa-menu-btn { display: flex; }
+  .sa-sidebar__close { display: inline-grid; place-items: center; }
+
+  .sa-sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    transform: translateX(-105%);
+    transition: transform 0.22s ease;
+    box-shadow: 12px 0 40px rgba(15, 23, 42, 0.25);
+  }
+  .sa-sidebar.is-open { transform: translateX(0); }
+
+  .sa-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(17, 24, 39, 0.45);
+    z-index: 30;
+  }
 }
 </style>
 {% endblock %}

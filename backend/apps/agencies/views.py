@@ -2,6 +2,7 @@ from django.contrib import messages
 from django.core.exceptions import PermissionDenied
 from django.shortcuts import redirect
 from django.urls import reverse_lazy
+from django.views import View
 from django.views.generic import DetailView, FormView, ListView, TemplateView
 
 from apps.agencies.forms import AgencyStaffCreateForm, SuperAdminAgencyCreateForm
@@ -215,3 +216,69 @@ class SuperAdminAgencyCreateView(SuperAdminRequiredMixin, FormView):
             f"Agence « {agency.name} » créée. Compte responsable : {owner.username}.",
         )
         return super().form_valid(form)
+
+
+class SuperAdminAgencyUpdateView(SuperAdminRequiredMixin, FormView):
+    template_name = "superadmin/agency_edit.html"
+    success_url = reverse_lazy("superadmin:agencies")
+
+    def dispatch(self, request, *args, **kwargs):
+        self.agency = Agency.objects.get(pk=kwargs["pk"])
+        return super().dispatch(request, *args, **kwargs)
+
+    def get_form_class(self):
+        from django import forms
+
+        class AgencyEditForm(forms.ModelForm):
+            class Meta:
+                model = Agency
+                fields = (
+                    "name",
+                    "phone",
+                    "email",
+                    "city",
+                    "address",
+                    "description",
+                    "validation_status",
+                    "is_active",
+                )
+
+            def __init__(self, *a, **k):
+                super().__init__(*a, **k)
+                for f in self.fields.values():
+                    f.widget.attrs["class"] = "input"
+
+        return AgencyEditForm
+
+    def get_form_kwargs(self):
+        kwargs = super().get_form_kwargs()
+        kwargs["instance"] = self.agency
+        return kwargs
+
+    def get_context_data(self, **kwargs):
+        ctx = super().get_context_data(**kwargs)
+        ctx["agency"] = self.agency
+        return ctx
+
+    def form_valid(self, form):
+        form.save()
+        messages.success(self.request, "Agence mise à jour.")
+        return super().form_valid(form)
+
+
+class SuperAdminAgencyStatusView(SuperAdminRequiredMixin, View):
+    def post(self, request, pk, *args, **kwargs):
+        agency = Agency.objects.get(pk=pk)
+        action = request.POST.get("action")
+        if action == "approve":
+            agency.validation_status = Agency.ValidationStatus.APPROVED
+            agency.is_active = True
+        elif action == "suspend":
+            agency.validation_status = Agency.ValidationStatus.SUSPENDED
+            agency.is_active = False
+        elif action == "reject":
+            agency.validation_status = Agency.ValidationStatus.REJECTED
+            agency.is_active = False
+        agency.save(update_fields=["validation_status", "is_active", "updated_at"])
+        messages.success(request, f"Agence {agency.name} : {agency.get_validation_status_display()}.")
+        return redirect("superadmin:agencies")

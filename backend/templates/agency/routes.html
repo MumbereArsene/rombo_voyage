@@ -1,7 +1,10 @@
 {% extends "layouts/agency.html" %}
 {% block title %}Trajets{% endblock %}
 {% block content %}
-<h1 style="color:var(--graphite);">Trajets</h1>
-<div class="table-wrap"><table><thead><tr><th>Départ</th><th>Arrivée</th><th>Durée</th><th>Actif</th></tr></thead>
-<tbody>{% for r in routes %}<tr><td>{{ r.origin }}</td><td>{{ r.destination }}</td><td>{{ r.estimated_duration_minutes|default:"—" }} min</td><td>{{ r.is_active }}</td></tr>{% empty %}<tr><td colspan="4">Aucun trajet</td></tr>{% endfor %}</tbody></table></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;">
+  <h1 style="margin:0;color:var(--graphite);">Trajets</h1>
+  <a class="btn btn-primary" href="{% url 'agency:route_create' %}">Nouveau trajet</a>
+</div>
+<div class="table-wrap" style="margin-top:1rem;"><table><thead><tr><th>Départ</th><th>Arrivée</th><th>Durée</th><th>Actif</th><th></th></tr></thead>
+<tbody>{% for r in routes %}<tr><td>{{ r.origin }}</td><td>{{ r.destination }}</td><td>{{ r.estimated_duration_minutes|default:"—" }} min</td><td>{{ r.is_active }}</td><td><a href="{% url 'agency:route_edit' r.pk %}">Modifier</a></td></tr>{% empty %}<tr><td colspan="5">Aucun trajet</td></tr>{% endfor %}</tbody></table></div>
 {% endblock %}

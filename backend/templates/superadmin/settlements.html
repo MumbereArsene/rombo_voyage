@@ -1,0 +1,24 @@
+{% extends "layouts/superadmin.html" %}
+{% block title %}Règlements{% endblock %}
+{% block page_heading %}Règlements commissions{% endblock %}
+{% block content %}
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Réf</th><th>Agence</th><th>Montant</th><th>Par</th><th>Date</th><th>Notes</th></tr></thead>
+    <tbody>
+      {% for s in settlements %}
+      <tr>
+        <td>{{ s.reference }}</td>
+        <td>{{ s.agency.name }}</td>
+        <td>{{ s.amount }}</td>
+        <td>{{ s.recorded_by }}</td>
+        <td>{{ s.created_at|date:"d/m/Y H:i" }}</td>
+        <td>{{ s.notes }}</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="6">Aucun règlement.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

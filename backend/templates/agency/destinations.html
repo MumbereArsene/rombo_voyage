@@ -1,7 +1,10 @@
 {% extends "layouts/agency.html" %}
 {% block title %}Destinations{% endblock %}
 {% block content %}
-<h1 style="color:var(--graphite);">Destinations</h1>
-<div class="table-wrap"><table><thead><tr><th>Ville</th><th>Province</th><th>Pays</th></tr></thead>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;">
+  <h1 style="margin:0;color:var(--graphite);">Destinations</h1>
+  <a class="btn btn-primary" href="{% url 'agency:destination_create' %}">Nouvelle</a>
+</div>
+<div class="table-wrap" style="margin-top:1rem;"><table><thead><tr><th>Ville</th><th>Province</th><th>Pays</th></tr></thead>
 <tbody>{% for d in destinations %}<tr><td>{{ d.name }}</td><td>{{ d.province }}</td><td>{{ d.country }}</td></tr>{% empty %}<tr><td colspan="3">Aucune destination</td></tr>{% endfor %}</tbody></table></div>
 {% endblock %}

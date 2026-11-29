@@ -46,12 +46,13 @@ class Agency(TimeStampedModel):
 
 class AgencyMembership(TimeStampedModel):
     class Role(models.TextChoices):
-        AGENCY_ADMIN = "agency_admin", "Administrateur agence"
-        COMMERCIAL = "commercial", "Responsable commercial"
-        COUNTER = "counter", "Agent de guichet"
+        AGENCY_ADMIN = "agency_admin", "Directeur / Admin agence"
+        COMMERCIAL = "commercial", "Agent commercial"
+        COUNTER = "counter", "Caissier / Guichet"
         FLEET = "fleet", "Gestionnaire de flotte"
         CONTROLLER = "controller", "Contrôleur"
         ACCOUNTANT = "accountant", "Comptable"
+        DRIVER = "driver", "Chauffeur"
 
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,

@@ -1,6 +1,22 @@
 {% extends "layouts/traveler.html" %}
 {% block title %}Sécurité{% endblock %}
 {% block content %}
-<div class="container"><h1 class="page-title">Sécurité du compte</h1>
-<div class="panel"><p>Compte : <strong>{{ user.username }}</strong></p><p class="muted">{{ user.email }}</p><p class="muted">Changez votre mot de passe depuis l'administration si nécessaire.</p></div></div>
+<div class="container">
+  <h1 class="page-title">Sécurité du compte</h1>
+  <div class="panel">
+    <p>Compte : <strong>{{ user.username }}</strong></p>
+    <p class="muted">{{ user.email }}</p>
+    <form method="post" style="margin-top:1rem;max-width:420px;">
+      {% csrf_token %}
+      {% for field in form %}
+      <div class="form-group">
+        <label class="label">{{ field.label }}</label>
+        {{ field }}
+        {% if field.errors %}<p class="error">{{ field.errors|striptags }}</p>{% endif %}
+      </div>
+      {% endfor %}
+      <button class="btn btn-primary" type="submit">Changer le mot de passe</button>
+    </form>
+  </div>
+</div>
 {% endblock %}

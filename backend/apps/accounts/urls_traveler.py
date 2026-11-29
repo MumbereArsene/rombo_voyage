@@ -12,6 +12,7 @@ from apps.accounts.views_traveler_extra import (
     TravelerSupportView,
 )
 from apps.bookings.views_traveler import TravelerBookingListView
+from apps.bookings.views_traveler_actions import TravelerCancelBookingView
 from apps.reviews.views import TravelerReviewsView
 from apps.tickets.views_traveler import TravelerTicketListView
 
@@ -23,6 +24,7 @@ urlpatterns = [
     path("tickets/", TravelerTicketListView.as_view(), name="tickets"),
     path("bookings/", TravelerBookingListView.as_view(), name="bookings"),
     path("bookings/<uuid:pk>/", TravelerBookingDetailView.as_view(), name="booking_detail"),
+    path("bookings/<uuid:pk>/cancel/", TravelerCancelBookingView.as_view(), name="booking_cancel"),
     path("payments/", TravelerPaymentsView.as_view(), name="payments"),
     path("notifications/", TravelerNotificationsView.as_view(), name="notifications"),
     path("cancellations/", TravelerCancellationsView.as_view(), name="cancellations"),

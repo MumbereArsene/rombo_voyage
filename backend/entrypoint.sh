@@ -40,6 +40,7 @@ fi
 
 python manage.py migrate --noinput
 python manage.py seed_admin
+python manage.py expire_bookings || true
 python manage.py collectstatic --noinput
 
 exec "$@"

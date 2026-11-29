@@ -1,8 +1,28 @@
 {% extends "layouts/superadmin.html" %}
 {% block title %}Assistance{% endblock %}
+{% block page_heading %}Réclamations{% endblock %}
 {% block content %}
 <h1 class="page-title">Réclamations</h1>
-<div class="table-wrap"><table><thead><tr><th>Sujet</th><th>Utilisateur</th><th>Statut</th><th>Date</th></tr></thead>
-<tbody>{% for t in tickets %}<tr><td>{{ t.subject }}</td><td>{{ t.user }}</td><td>{{ t.get_status_display }}</td><td>{{ t.created_at }}</td></tr>
-{% empty %}<tr><td colspan="4">Aucune réclamation</td></tr>{% endfor %}</tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Sujet</th><th>Utilisateur</th><th>Message</th><th>Statut</th><th>Action</th></tr></thead>
+<tbody>
+{% for t in tickets %}
+<tr>
+  <td>{{ t.subject }}</td>
+  <td>{{ t.user }}</td>
+  <td>{{ t.body|truncatechars:80 }}</td>
+  <td>{{ t.get_status_display }}</td>
+  <td>
+    <form method="post">{% csrf_token %}
+      <input type="hidden" name="ticket_id" value="{{ t.pk }}">
+      <select class="input" name="status" onchange="this.form.submit()">
+        <option value="open" {% if t.status == 'open' %}selected{% endif %}>Ouvert</option>
+        <option value="in_progress" {% if t.status == 'in_progress' %}selected{% endif %}>En cours</option>
+        <option value="resolved" {% if t.status == 'resolved' %}selected{% endif %}>Résolu</option>
+        <option value="closed" {% if t.status == 'closed' %}selected{% endif %}>Fermé</option>
+      </select>
+    </form>
+  </td>
+</tr>
+{% empty %}<tr><td colspan="5">Aucune réclamation</td></tr>{% endfor %}
+</tbody></table></div>
 {% endblock %}

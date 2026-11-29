@@ -1,10 +1,16 @@
-from rest_framework.permissions import BasePermission, SAFE_METHODS
+from rest_framework.permissions import SAFE_METHODS, BasePermission
+
+from apps.core.roles import role_allows
 
 
 class IsSuperAdmin(BasePermission):
     def has_permission(self, request, view):
         user = request.user
-        return bool(user and user.is_authenticated and getattr(user, "is_platform_admin", False))
+        return bool(
+            user
+            and user.is_authenticated
+            and (getattr(user, "is_platform_admin", False) or user.is_superuser)
+        )
 
 
 class IsAgencyMember(BasePermission):
@@ -16,6 +22,24 @@ class IsAgencyAdmin(BasePermission):
     def has_permission(self, request, view):
         membership = getattr(request, "agency_membership", None)
         return bool(membership and membership.role == "agency_admin")
+
+
+class HasAgencyRole(BasePermission):
+    def has_permission(self, request, view):
+        if not getattr(request, "agency", None) or not request.user.is_authenticated:
+            return False
+        membership = getattr(request, "agency_membership", None)
+        if not membership:
+            return False
+        if membership.role == "agency_admin":
+            return True
+        capability = getattr(view, "required_capability", None)
+        if capability:
+            return role_allows(membership.role, capability)
+        roles = getattr(view, "required_roles", None)
+        if roles:
+            return membership.role in roles
+        return True
 
 
 class AgencyObjectPermission(BasePermission):

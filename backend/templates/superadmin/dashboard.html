@@ -1,7 +1,9 @@
 {% extends "layouts/superadmin.html" %}
-{% block title %}Superadmin{% endblock %}
+{% block title %}Admin — Tableau de bord{% endblock %}
+{% block page_heading %}Tableau de bord{% endblock %}
 {% block content %}
-<h1 style="color:var(--graphite);">Supervision plateforme</h1>
+<h1 style="margin:0 0 .35rem;color:#111827;font-size:1.55rem;">Supervision plateforme</h1>
+<p class="muted" style="margin:0 0 1rem;">Vue d’ensemble du réseau Rombo Voyage.</p>
 <div class="stat-grid" style="margin-top:1rem;">
   <div class="stat-card"><div class="label">Agences</div><div class="value">{{ stats.agencies }}</div></div>
   <div class="stat-card"><div class="label">Validées</div><div class="value">{{ stats.agencies_approved }}</div></div>

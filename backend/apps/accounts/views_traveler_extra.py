@@ -1,3 +1,7 @@
+from django.contrib import messages
+from django.contrib.auth.forms import PasswordChangeForm
+from django.contrib.auth import update_session_auth_hash
+from django.shortcuts import redirect
 from django.views.generic import DetailView, ListView, TemplateView
 
 from apps.bookings.models import Booking
@@ -13,9 +17,7 @@ class TravelerBookingDetailView(TravelerRequiredMixin, DetailView):
     context_object_name = "booking"
 
     def get_queryset(self):
-        return Booking.objects.filter(traveler=self.request.user).select_related(
-            "trip", "agency", "trip__route"
-        )
+        return Booking.objects.filter(traveler=self.request.user).select_related("trip", "trip__route")
 
 
 class TravelerPaymentsView(TravelerRequiredMixin, ListView):
@@ -33,7 +35,7 @@ class TravelerNotificationsView(TravelerRequiredMixin, ListView):
     context_object_name = "notifications"
 
     def get_queryset(self):
-        return Notification.objects.filter(user=self.request.user)
+        return Notification.objects.filter(user=self.request.user).order_by("-created_at")[:50]
 
 
 class TravelerCancellationsView(TravelerRequiredMixin, ListView):
@@ -43,7 +45,8 @@ class TravelerCancellationsView(TravelerRequiredMixin, ListView):
 
     def get_queryset(self):
         return Booking.objects.filter(
-            traveler=self.request.user, status=Booking.Status.CANCELLED
+            traveler=self.request.user,
+            status__in=[Booking.Status.CANCELLED, Booking.Status.REFUNDED, Booking.Status.EXPIRED],
         )
 
 
@@ -62,6 +65,11 @@ class TravelerRefundsView(TravelerRequiredMixin, ListView):
 class TravelerFavoritesView(TravelerRequiredMixin, TemplateView):
     template_name = "traveler/favorites.html"
 
+    def get_context_data(self, **kwargs):
+        ctx = super().get_context_data(**kwargs)
+        ctx["routes"] = []
+        return ctx
+
 
 class TravelerSupportView(TravelerRequiredMixin, TemplateView):
     template_name = "traveler/support.html"
@@ -72,9 +80,6 @@ class TravelerSupportView(TravelerRequiredMixin, TemplateView):
         return ctx
 
     def post(self, request, *args, **kwargs):
-        from django.contrib import messages
-        from django.shortcuts import redirect
-
         SupportTicket.objects.create(
             user=request.user,
             subject=request.POST.get("subject", "Assistance")[:200],
@@ -86,3 +91,18 @@ class TravelerSupportView(TravelerRequiredMixin, TemplateView):
 
 class TravelerSecurityView(TravelerRequiredMixin, TemplateView):
     template_name = "traveler/security.html"
+
+    def get_context_data(self, **kwargs):
+        ctx = super().get_context_data(**kwargs)
+        ctx["form"] = PasswordChangeForm(user=self.request.user)
+        return ctx
+
+    def post(self, request, *args, **kwargs):
+        form = PasswordChangeForm(user=request.user, data=request.POST)
+        if form.is_valid():
+            user = form.save()
+            update_session_auth_hash(request, user)
+            messages.success(request, "Mot de passe mis à jour.")
+            return redirect("traveler:security")
+        messages.error(request, "Impossible de changer le mot de passe.")
+        return self.render_to_response(self.get_context_data(form=form))

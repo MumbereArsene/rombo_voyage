@@ -1,7 +1,18 @@
 {% extends "layouts/agency.html" %}
 {% block title %}Voyages{% endblock %}
 {% block content %}
-<h1 style="color:var(--graphite);">Voyages</h1>
-<div class="table-wrap"><table><thead><tr><th>Trajet</th><th>Date</th><th>Prix</th><th>Places</th><th>Statut</th></tr></thead>
-<tbody>{% for t in trips %}<tr><td>{{ t.route }}</td><td>{{ t.departure_date }} {{ t.departure_time }}</td><td>{{ t.price }}</td><td>{{ t.available_seats }}/{{ t.total_seats }}</td><td>{{ t.get_status_display }}</td></tr>{% empty %}<tr><td colspan="5">Aucun voyage</td></tr>{% endfor %}</tbody></table></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;">
+  <h1 style="margin:0;color:var(--graphite);">Voyages</h1>
+  <a class="btn btn-primary" href="{% url 'agency:trip_create' %}">Programmer</a>
+</div>
+<div class="table-wrap" style="margin-top:1rem;"><table><thead><tr><th>Trajet</th><th>Date</th><th>Prix</th><th>Places</th><th>Bus</th><th>Statut</th><th></th></tr></thead>
+<tbody>{% for t in trips %}<tr>
+  <td>{{ t.route }}</td>
+  <td>{{ t.departure_date }} {{ t.departure_time }}</td>
+  <td>{{ t.price }}</td>
+  <td>{{ t.available_seats }}/{{ t.total_seats }}</td>
+  <td>{{ t.bus_assignments.count }} affectation(s)</td>
+  <td>{{ t.get_status_display }}</td>
+  <td><a href="{% url 'agency:trip_assign_bus' t.id %}">+ Bus</a></td>
+</tr>{% empty %}<tr><td colspan="7">Aucun voyage</td></tr>{% endfor %}</tbody></table></div>
 {% endblock %}

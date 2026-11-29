@@ -1,0 +1,16 @@
+{% extends "layouts/superadmin.html" %}
+{% block title %}Règle commission{% endblock %}
+{% block page_heading %}Nouvelle règle{% endblock %}
+{% block content %}
+<form method="post" class="panel" style="max-width:560px;">
+  {% csrf_token %}
+  {% for field in form %}
+  <div class="form-group">
+    <label class="label">{{ field.label }}</label>
+    {{ field }}
+    {% if field.errors %}<p class="error">{{ field.errors|striptags }}</p>{% endif %}
+  </div>
+  {% endfor %}
+  <button class="btn btn-primary" type="submit">Enregistrer</button>
+</form>
+{% endblock %}

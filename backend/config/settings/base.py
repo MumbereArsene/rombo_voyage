@@ -52,6 +52,7 @@ INSTALLED_APPS = [
     "apps.payments",
     "apps.finance",
     "apps.cash_register",
+    "apps.commissions",
     "apps.partnerships",
     "apps.reviews",
     "apps.notifications",
@@ -201,6 +202,12 @@ CACHES = {
 EMAIL_BACKEND = os.getenv("EMAIL_BACKEND", "django.core.mail.backends.console.EmailBackend")
 
 SEAT_LOCK_TTL_SECONDS = 300
+BOOKING_PENDING_TTL_SECONDS = int(os.getenv("BOOKING_PENDING_TTL_SECONDS", "900"))
+PAYMENT_STUB = os.getenv("PAYMENT_STUB", "true" if DEBUG else "false").lower() in ("1", "true", "yes")
+PAYMENT_WEBHOOK_SECRET = os.getenv("PAYMENT_WEBHOOK_SECRET", "")
+DEFAULT_COMMISSION_MODE = os.getenv("DEFAULT_COMMISSION_MODE", "fixed")  # fixed | percent
+DEFAULT_COMMISSION_FIXED = os.getenv("DEFAULT_COMMISSION_FIXED", "1")
+DEFAULT_COMMISSION_PERCENT = os.getenv("DEFAULT_COMMISSION_PERCENT", "0")
 PLATFORM_NAME = "Rombo Voyage"
 PLATFORM_PRIMARY_COLOR = "#1D4ED7"
 

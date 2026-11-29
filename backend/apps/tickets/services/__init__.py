@@ -14,6 +14,9 @@ def _token(n=10):
 
 
 def issue_tickets_for_booking(booking):
+    existing = list(Ticket.objects.filter(booking=booking))
+    if existing:
+        return existing
     tickets = []
     for bs in booking.booking_seats.select_related("seat", "booking"):
         number = f"TKT-{_token(10)}"

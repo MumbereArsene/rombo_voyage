@@ -7,7 +7,20 @@
     <p>{{ booking.trip }}</p>
     <p>{{ booking.passenger_name }} · {{ booking.get_status_display }}</p>
     <p class="price">{{ booking.total_price }} <small>CDF</small></p>
-    {% if booking.status == 'pending' %}<a class="btn btn-primary" href="{% url 'bookings:checkout' booking.pk %}">Payer</a>{% endif %}
+    {% if booking.status == 'pending' %}
+      <a class="btn btn-primary" href="{% url 'bookings:checkout' booking.pk %}">Payer</a>
+      <form method="post" action="{% url 'traveler:booking_cancel' booking.pk %}" style="display:inline;margin-left:.5rem;">
+        {% csrf_token %}
+        <input type="hidden" name="reason" value="Annulation avant paiement">
+        <button class="btn btn-secondary" type="submit">Annuler</button>
+      </form>
+    {% elif booking.status == 'paid' %}
+      <form method="post" action="{% url 'traveler:booking_cancel' booking.pk %}" onsubmit="return confirm('Annuler et demander un remboursement ?');">
+        {% csrf_token %}
+        <input type="hidden" name="reason" value="Annulation voyageur après paiement">
+        <button class="btn btn-secondary" type="submit">Annuler / rembourser</button>
+      </form>
+    {% endif %}
   </div>
 </div>
 {% endblock %}

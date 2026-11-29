@@ -48,3 +48,22 @@ class Command(BaseCommand):
             self.stdout.write(self.style.SUCCESS(f"Admin mis à jour : {ADMIN_USERNAME}"))
         else:
             self.stdout.write(f"Admin déjà présent : {ADMIN_USERNAME}")
+
+        from decimal import Decimal
+
+        from apps.commissions.models import CommissionRule
+
+        rule, rule_created = CommissionRule.objects.get_or_create(
+            name="Commission globale par défaut",
+            scope=CommissionRule.Scope.GLOBAL,
+            channel="",
+            defaults={
+                "mode": CommissionRule.Mode.FIXED,
+                "fixed_amount": Decimal("1.00"),
+                "percent": Decimal("0"),
+                "priority": 100,
+                "is_active": True,
+            },
+        )
+        if rule_created:
+            self.stdout.write(self.style.SUCCESS("Règle commission globale créée (1 / billet)"))

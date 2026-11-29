@@ -2,7 +2,7 @@ from django.contrib import messages
 from django.shortcuts import get_object_or_404, redirect
 from django.views.generic import ListView, TemplateView
 
-from apps.core.mixins import AgencyQuerysetMixin, AgencyRequiredMixin
+from apps.core.mixins import AgencyQuerysetMixin, AgencyRequiredMixin, AgencyRoleRequiredMixin
 from apps.payments.models import Payment
 from apps.sales.models import Sale
 from apps.sales.services import create_counter_sale
@@ -10,8 +10,9 @@ from apps.seats.models import Seat
 from apps.trips.models import Trip
 
 
-class CounterSaleView(AgencyRequiredMixin, TemplateView):
+class CounterSaleView(AgencyRoleRequiredMixin, TemplateView):
     template_name = "agency/counter_sale.html"
+    required_capability = "counter"
 
     def get_context_data(self, **kwargs):
         ctx = super().get_context_data(**kwargs)

@@ -19,7 +19,30 @@ def check_boarding(*, agency, controller, code, expected_trip=None):
         )
         return record, None
 
-    if expected_trip and ticket.trip_id != expected_trip.id:
+    # Strict tenant isolation
+    if ticket.agency_id != agency.id:
+        record = BoardingRecord.objects.create(
+            agency=agency,
+            ticket=None,
+            trip=expected_trip,
+            controller=controller,
+            result=BoardingRecord.Result.NOT_FOUND,
+            raw_code=code,
+        )
+        return record, None
+
+    if expected_trip is None:
+        record = BoardingRecord.objects.create(
+            agency=agency,
+            ticket=ticket,
+            trip=ticket.trip,
+            controller=controller,
+            result=BoardingRecord.Result.WRONG_TRIP,
+            raw_code=code,
+        )
+        return record, ticket
+
+    if ticket.trip_id != expected_trip.id:
         result = BoardingRecord.Result.WRONG_TRIP
     elif ticket.status == Ticket.Status.USED:
         result = BoardingRecord.Result.ALREADY_USED
@@ -30,9 +53,13 @@ def check_boarding(*, agency, controller, code, expected_trip=None):
     elif ticket.trip.departure_date < timezone.localdate() and ticket.status != Ticket.Status.ISSUED:
         result = BoardingRecord.Result.EXPIRED
     elif ticket.status == Ticket.Status.ISSUED:
-        result = BoardingRecord.Result.VALID
-        ticket.status = Ticket.Status.USED
-        ticket.save(update_fields=["status", "updated_at"])
+        # Ensure paid booking
+        if ticket.booking_id and ticket.booking.status != ticket.booking.Status.PAID:
+            result = BoardingRecord.Result.CANCELLED
+        else:
+            result = BoardingRecord.Result.VALID
+            ticket.status = Ticket.Status.USED
+            ticket.save(update_fields=["status", "updated_at"])
     else:
         result = BoardingRecord.Result.CANCELLED
 

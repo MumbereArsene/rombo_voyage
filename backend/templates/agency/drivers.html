@@ -1,7 +1,10 @@
 {% extends "layouts/agency.html" %}
 {% block title %}Chauffeurs{% endblock %}
 {% block content %}
-<h1 style="color:var(--graphite);">Chauffeurs</h1>
-<div class="table-wrap"><table><thead><tr><th>Nom</th><th>Téléphone</th><th>Permis</th><th>Statut</th></tr></thead>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;">
+  <h1 style="margin:0;color:var(--graphite);">Chauffeurs</h1>
+  <a class="btn btn-primary" href="{% url 'agency:driver_create' %}">Ajouter</a>
+</div>
+<div class="table-wrap" style="margin-top:1rem;"><table><thead><tr><th>Nom</th><th>Téléphone</th><th>Permis</th><th>Statut</th></tr></thead>
 <tbody>{% for d in drivers %}<tr><td>{{ d }}</td><td>{{ d.phone }}</td><td>{{ d.license_number }}</td><td>{{ d.get_status_display }}</td></tr>{% empty %}<tr><td colspan="4">Aucun chauffeur</td></tr>{% endfor %}</tbody></table></div>
 {% endblock %}
